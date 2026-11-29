@@ -68,6 +68,7 @@ def create_soul_regions(world):
     # CONDEMNED TOWER #####
     world.get_region("Condemned Tower Bottom").add_exits(["Draghignazzo Soul", "Skeleton Ape Soul", "Great Axe Armor Soul"])
     world.get_region("Condemned Tower Main").add_exits(["Buer Soul", "Disc Armor Soul", "Werewolf Soul", "Fleaman Soul"])
+    world.get_region("Condemned Tower Top Floor Pre-Boss Chamber").add_exits(["Great Axe Armor Soul", "Fleaman Soul"])
 
     # CURSED CLOCK TOWER ######
     world.get_region("Cursed Clock Tower Entrance").add_exits(["Harpy Soul", "Catoblepas Soul", "Imp Soul", "Malachi Soul", "Dead Pirate Soul",
