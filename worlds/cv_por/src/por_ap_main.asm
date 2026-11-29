@@ -299,7 +299,22 @@
         bl 0x02214C38 ; Check if Javelin is mastered
         cmp r0, 0
         b 0x0204150C
-        
+;;;;;;;;;;;;;;;;;;;;;;;
+ ; Log checks for the Cards quest
+    .org 0x02041398 
+        bl 0x021E418C
+
+    .org 0x020413A8
+        bl 0x021E418C
+
+    .org 0x020413B8
+        bl 0x021E418C
+
+    .org 0x020413C8 
+        bl 0x021E418C
+
+    .org 0x020413D8
+        bl 0x021E418C
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;
     ; Quest rewards, refitted for new format...
