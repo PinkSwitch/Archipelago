@@ -19,7 +19,7 @@ def generate_early(world) -> None:
         if "Castlevania: Order of Ecclesia" not in world.multiworld.re_gen_passthrough:
             return
         passthrough = world.multiworld.re_gen_passthrough["Castlevania: Order of Ecclesia"]
-        world.options.starting_glyph.value = passthrough["starting_glyph"]
+        world.starting_glyph = passthrough["starting_glyph"]
         world.options.shuffle_dominus.value = passthrough["shuffle_dominus"]
         world.options.villagers_required.value = passthrough["villagers_required"]
         world.options.starting_area.value = passthrough["starting_area"]
@@ -186,7 +186,7 @@ def get_filler_item_name(world) -> str:
 
 def fill_slot_data(world) -> Dict[str, typing.Any]:
     return {
-        "starting_glyph": world.options.starting_glyph.value,
+        "starting_glyph": world.starting_glyph,
         "shuffle_dominus": world.options.shuffle_dominus.value,
         "start_with_lizard_tail": world.options.start_with_lizard_tail.value,
         "start_with_glyph_union": world.options.start_with_glyph_union.value,

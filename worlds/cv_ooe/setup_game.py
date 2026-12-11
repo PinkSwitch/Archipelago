@@ -11,18 +11,19 @@ def setup_game(world) -> None:
     from .modules.quest_data import setup_quests
     world.options.logic_tricks.value = {key.title() for key in world.options.logic_tricks.value}
 
-    if world.options.starting_glyph == StartingGlyph.option_random_base:
-        world.starting_glyph = world.random.choice(base_glyphs)  # Pick a random base-level glyph
-    elif world.options.starting_glyph == StartingGlyph.option_random_any:
-        world.starting_glyph = world.random.choice(starting_glyph_pool)  # Pick any random valid glyph
-    elif world.options.starting_glyph == StartingGlyph.option_random_melee:
-        world.starting_glyph = world.random.choice(melee_glyphs)
-    else:
-        glyph = world.options.starting_glyph.value.title()
-        if glyph not in valid_starting_glyphs:  # if it's not valid, error out
-            raise OptionError(f"Option Error for Player {world.player_name}. Attempted to set invalid Starting Glyph '{glyph}'.")
+    if not world.starting_glyph:
+        if world.options.starting_glyph == StartingGlyph.option_random_base:
+            world.starting_glyph = world.random.choice(base_glyphs)  # Pick a random base-level glyph
+        elif world.options.starting_glyph == StartingGlyph.option_random_any:
+            world.starting_glyph = world.random.choice(starting_glyph_pool)  # Pick any random valid glyph
+        elif world.options.starting_glyph == StartingGlyph.option_random_melee:
+            world.starting_glyph = world.random.choice(melee_glyphs)
         else:
-            world.starting_glyph = glyph  # If valid custom glyph is found, use it as the starting glyph
+            glyph = world.options.starting_glyph.value.title()
+            if glyph not in valid_starting_glyphs:  # if it's not valid, error out
+                raise OptionError(f"Option Error for Player {world.player_name}. Attempted to set invalid Starting Glyph '{glyph}'.")
+            else:
+                world.starting_glyph = glyph  # If valid custom glyph is found, use it as the starting glyph
     world.multiworld.push_precollected(create_progress_event(world, world.starting_glyph))  # Collect the starting glyph as an Event item.
 
     if world.options.start_with_lizard_tail:
