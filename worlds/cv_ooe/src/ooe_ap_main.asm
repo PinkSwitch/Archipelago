@@ -1132,7 +1132,7 @@
     @OptionFlag_HealOnExit: ;022EB239
         .db 0x00
     @OptionFlag_BestiaryEnabled: ;022EB23A
-        .db 0x01
+        .db 0x00
 .align 0x10
     @ROMTable_BossChestItems: ;022EB240
         .dh 0xD8
