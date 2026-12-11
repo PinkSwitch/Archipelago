@@ -328,6 +328,7 @@
 
 .close
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
 .open "ftc/overlay9_19", 0x021FFFC0
     .org 0x0221A670
         bl @ShowItemFromChest
@@ -407,6 +408,9 @@
 
     .org 0x02200260
         .dh 0x12F, 0x130, 0x10E
+
+    .org 0x0221A5A0
+        b @DontOpenChestInEvent
         
 
 .close
@@ -429,6 +433,10 @@
 
     .org 0x02200514
         bl @SetupMapLoad
+
+    .org 0x02214F94
+        mov r1, 0x08
+        mov r2, 1 ; Set the initial Game State to to have a 0x10 Fade Timer.
         
 .close
 ;;;;;;;;;;;;;;;;;;;;;;;
@@ -785,6 +793,9 @@
     .org 0x022ACE14
         .dw @NewWallmanBackdoor ; Set the entity pointer for hte after wallman room
 
+    .org 0x02237800
+        b 0x02237834 ; Skips the Albus flag check for barlowe's fight activation
+
         
 .close
 ;;;;;;;;;;;;;;;;;;;;;;
@@ -1120,6 +1131,8 @@
         .db 0x00
     @OptionFlag_HealOnExit: ;022EB239
         .db 0x00
+    @OptionFlag_BestiaryEnabled: ;022EB23A
+        .db 0x01
 .align 0x10
     @ROMTable_BossChestItems: ;022EB240
         .dh 0xD8
@@ -1372,6 +1385,13 @@
     bl @ActivateAllQuests
 
 @@SkipQuests:
+    ldr r0, = @OptionFlag_BestiaryEnabled
+    ldrb r0, [r0]
+    cmp r0, 0
+    beq @@SkipBestiary
+    bl @ActivateBestiary
+
+@@SkipBestiary:
     ldr r0, =@OptionFlag_StartingArea
     ldrb r0, [r0]
     cmp r0, 0
@@ -4817,18 +4837,15 @@
 @CheckIfIsQuestItem:
     push r0,r2
     ldr r1, = @ROMTable_QuestItems
-    ands r0, r0, 0xFF ; Chop off the top byte
-    cmp r0, 0xFF ; Invalid quest item
-    beq @@Exit
 @@Loop:
-    ldrb r2, [r1]
+    ldrh r2, [r1]
     cmp r0, r2
     moveq r1, 0x01
     beq @@Exit
-    cmp r2, 0xFF
-    moveq r1, 0x00
-    beq @@Exit
-    add r1, r1, 1
+    cmp r2, 0x8000
+    movgt r1, 0x00
+    bgt @@Exit
+    add r1, r1, 2
     b @@Loop
 @@Exit:
     pop r0,r2
@@ -5086,8 +5103,6 @@
     b 0x02200280
 
 
-
-
 ; Loads a shop from pointer r3.
 ; r4 is the number of items
 @GetShopPoolFromPointer:
@@ -5103,6 +5118,26 @@
     cmp r4, r5
     blt @@Loop
     pop r5,lr
+    bx lr
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Prevent chests from being opened if the InEvent flag is set
+@DontOpenChestInEvent:
+    ldr r0, = 0x020FFC8C
+    ldr r0, [r0]
+    tst r0, 0x80000000 ; Check if the InEvent flag is set
+    bne 0x0221A854 ; If it is, disallow chest opening
+    ldr r0, [r4, 0xD0]
+    b 0x0221A5A4
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Enables the full Bestiary on startup if necessary
+@ActivateBestiary:
+    mov r0, -1
+    ldr r1, = 0x02100344 ; Bestiary flags
+    str r0, [r1]
+    str r0, [r1, 4]
+    str r0, [r1, 8]
+    ldr r0, = 0x01FFFFFF ; Only drac on the last page
+    str r0, [r1, 0x0C]
     bx lr
 
 

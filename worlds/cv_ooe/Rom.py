@@ -144,10 +144,7 @@ def patch_rom(world, rom, code_patch):
     rom.write_to_file(0x022EB2BD, "overlay_86", bytearray([world.options.glyph_drop_multiplier.value]))
 
     if world.options.reveal_full_enemy_guide:
-        rom.write_to_file(0x0222D198, "overlay_22", struct.pack("I", 0xE3A030FF))  #  Whether or not to display completion
-        rom.write_to_file(0x0222D424, "overlay_22", struct.pack("I", 0xE3A010FF))  # Names check
-        rom.write_to_file(0x0222CE14, "overlay_22", struct.pack("I", 0xE3A010FF))  # Percent display
-        rom.write_to_file(0x0222CF38, "overlay_22", struct.pack("I", ))
+        rom.write_to_file(0x022EB23A, "overlay_86", bytearray([0x01]))  # Signal for a check that this is on
 
 
     #  Starting relics. These are all bits within one byte.#################
@@ -212,7 +209,6 @@ def patch_rom(world, rom, code_patch):
 
     # Patch in a list of which items need to be conditionally marked as important
     for index, item in enumerate(world.quest_items):
-        #  Quest items are always ID's < 0x100, so we can allocate only one byte per item to save space
         rom.write_to_file(0x22EB4D4 + (index * 2), "overlay_86", struct.pack("H", item_table[item].code))
     # Locations handler
     loc_list = world.get_locations()
