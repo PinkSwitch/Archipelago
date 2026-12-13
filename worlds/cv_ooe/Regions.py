@@ -128,7 +128,7 @@ def connect_regions(world):
                          "Lighthouse", "Tymeo Mountains", "Tristis Pass", "Large Cavern", "Giant's Dwelling", "Mystery Manor",
                          "Misty Forest Road", "Oblivion Ridge", "Skeleton Cave", "Monastery"]
 
-    world.get_region("Game Start").connect(world.get_region("Ecclesia"), rule=Has(world.starting_glyph))
+    world.get_region("Game Start").connect(world.get_region("Ecclesia"), rule=Has(world.starting_glyph))  # This is done to mark the starting Glyph in sphere 0
 
     if world.options.remove_large_cavern:
         world_map_regions.remove("Large Cavern")
