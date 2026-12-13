@@ -1,4 +1,4 @@
-zimport typing
+import typing
 import settings
 import threading
 
