@@ -1,0 +1,301 @@
+from dataclasses import dataclass
+from Options import (Toggle, PerGameCommonOptions, OptionGroup, Range, StartInventoryPool, DefaultOnToggle, Choice)
+
+
+#TODO! Implement
+class RandomTunic(Toggle):
+    """Randomize the color of Link's tunic and the color of the Shield spell."""
+    display_name = "Randomize Tunic Color"
+
+
+#TODO! Implement
+class CrossLogic(DefaultOnToggle):
+    """If enabled, you will be expected to have the Cross to enter any areas with invivisible enemies."""
+    display_name = "Cross Logic"
+
+
+#TODO! Implement
+class CandleLogic(Choice):
+    """Sets the logical expectation for having the Candle before entering caves.
+       The cave leading to Parapa is always in logic, regardless of this setting
+
+       None: You will be expected to traverse all dark caves without having the Candle.
+       Long: You will be expected to have the Candle only for caves longer than one screen.
+       All: You will be expected to have the Candle before traversing all caves."""
+    display_name = "Candle Logic"
+    option_none = 0
+    option_long = 1
+    option_all = 2
+    default = 2
+
+
+#TODO! Implement
+class EarlyCandle(Toggle):
+    """If enabled, you'll be guaranteed to find the Candle early within your own world."""
+    display_name = "Early Candle"
+
+
+#TODO! Implement
+class FastSwamp(Toggle):
+    """Disables the slow movement speed when walking through swamp tiles on the overworld."""
+    display_name = "Fast Swamp"
+
+
+#TODO! Implement
+class StartingLife(Range):
+    """The starting value of the Life stat."""
+    display_name = "Starting Life"
+    range_start = 1
+    range_end = 8
+    default = 2
+
+
+#TODO! Implement
+class StartingMagic(Range):
+    """The starting value of the Magic stat."""
+    display_name = "Starting Magic"
+    range_start = 1
+    range_end = 8
+    default = 2
+
+
+#TODO! Implement
+class StartingAttack(Range):
+    """The starting value of the Attack stat."""
+    display_name = "Starting Attack"
+    range_start = 1
+    range_end = 8
+    default = 2
+
+
+#TODO! Implement
+class StartingLives(Range):
+    """How many Lives you start with. Your starting amount can be increased by finding 1-Up Dolls."""
+    display_name = "Starting Lives"
+    range_start = 1
+    range_end = 9
+    default = 3
+
+
+#TODO! Implement
+class ShuffleQuestItems(Toggle):
+    """Adds Bagu's Letter, the Mirror, and Water into the item pool."""
+    display_name = "Shuffle Quest Items"
+
+
+#TODO! Implement
+class KeepEXP(Toggle):
+    """Always retain your current EXP when getting a Game Over.
+       Manually continuing from the pause menu will always retain EXP regardless of this setting"""
+    display_name = "Keep EXP"
+
+
+#TODO! Implement
+class SpellLocations(Choice):
+    """Determines where Spells can be found.
+
+       Normal: Spells will always be found at their original location.
+       Shuffled: Spells will always be found on the Town sages.
+       Anywhere: Spells can be found anywhere in the item pool."""
+    display_name = "Spell Locations"
+    option_normal = 0
+    option_shuffled = 1
+    option_anywhere = 2
+    default = 0
+
+
+#TODO! Implement
+class CrystalsRequired(Range):
+    """How many Crystals need to be set into palaces to order the Great Palace"""
+    display_name = "Crystals Required"
+    range_start = 0
+    range_end = 6
+    default = 6
+
+
+#TODO! Implement
+class KeyLocations(Choice):
+    """Determines where Keys can be found.
+
+       Normal: Keys will always be found at their original location.
+       Shuffled: Keys will be shuffled in the palace they belong to.
+       Keysanity: Keys can be found anywhere in the item pool."""
+    display_name = "Key Locations"
+    option_normal = 0
+    option_shuffled = 1
+    option_keysanity = 2
+    default = 0
+
+
+#TODO! Implement
+class RemoveMagicalKey(Toggle):
+    """Removes the Magical Key from the item pool.
+       This will place extra keys to Three-Eye Rock if Key Locations are set to shuffled or keysanity,
+       but this option will be forcible disabled if Key Locations is set to normal."""
+    display_name = "Remove Magical Key"
+
+
+#TODO! Implement
+class DisableLives(Toggle):
+    """Disables lives, making it so that you can never get a Game Over."""
+    display_name = "DisableLives"
+
+
+#TODO! Implement
+class BetterBoots(Toggle):
+    """Allows the water in Western Hyrule to be traversible with the Boots"""
+    display_name = "Better Boots"
+
+
+#TODO! Implement
+class MoveDevil(Toggle):
+    """Moves the River Devil, allowing him to be bypassed with either the Flute as normal or the Boots."""
+    display_name = "Move River Devil"
+
+
+#TODO! Implement
+class RandomLifeSpell(Toggle):
+    """Randomizes how much health you recover with the Life spell."""
+    display_name = "Random Life Recovery"
+
+
+#TODO! Implement
+class RemoveEarlyBoulder(Toggle):
+    """Removes the boulder leading to the southern part of west Hyrule"""
+    display_name = "Remove Early Boulder"
+
+
+#TODO! Implement
+class DeathMountainShortcut(Toggle):
+    """Adds a shortcut connecting the entrance and exit of Death Mountain."""
+    display_name = "Death Mountain Shortcut"
+
+
+#TODO! Implement
+class FastGreatPalace(Toggle):
+    """Greatly removes the number of rooms in the Great Palace."""
+    display_name = "Fast Great Palace"
+
+
+#TODO! Implement
+class BetterRespawn(Toggle):
+    """If enabled, you'll respawn at the last Town or Palace you visited when getting a Game Over.
+       Manually pulling up the Continue menu always behaves this way, regardless of this setting."""
+    display_name = "Better Respawn"
+
+
+#TODO! Implement
+class ShuffleStaticFairies(Toggle):
+    """Adds the static recovery Fairies into the location pool."""
+    display_name = "Shuffle Static Fairies"
+
+
+#TODO! Implement
+class RandomizePalacePalettes(Toggle):
+    """Randomizes Palace color schemes."""
+    display_name = "Randomize Palace Palettes"
+
+
+#TODO! Implement
+class RandomizePalaceTiles(Toggle):
+    """Shuffles the brick patterns used by each Palace."""
+    display_name = "Randomize Palace Tiles"
+
+
+#TODO! Implement
+class ProgressiveJump(Toggle):
+    """Replaces the Jump and Fairy spell with a Progressive Jump Spell that gives you Jump first, then Fairy."""
+    display_name = "Progressive Jump"
+
+
+@dataclass
+class Z2Options(PerGameCommonOptions):
+    randomize_tunic_color: RandomTunic
+    cross_logic: CrossLogic
+    candle_logic: CandleLogic
+    early_candle: EarlyCandle
+    faster_swamp_movement: FastSwamp
+    starting_life: StartingLife
+    starting_magic: StartingMagic
+    starting_attack: StartingAttack
+    starting_lives: StartingLives
+    shuffle_quest_items: ShuffleQuestItems
+    keep_exp_on_game_over: KeepEXP
+    spell_locations: SpellLocations
+    crystals_required: CrystalsRequired
+    key_locations: KeyLocations
+    remove_magical_key: RemoveMagicalKey
+    disable_lives: DisableLives
+    start_inventory_from_pool: StartInventoryPool
+    better_boots: BetterBoots
+    move_river_devil: MoveDevil
+    randomize_life_spell_healing: RandomLifeSpell
+    remove_early_boulder: RemoveEarlyBoulder
+    death_mountain_shortcut: DeathMountainShortcut
+    faster_great_palace: FastGreatPalace
+    better_respawn: BetterRespawn
+    shuffle_static_fairies: ShuffleStaticFairies
+    randomize_palace_palettes: RandomizePalacePalettes
+    randomize_palace_tiles: RandomizePalaceTiles
+    progressive_jump: ProgressiveJump
+    #encounter_rate: EncounterRate figure this one out
+
+
+z2_option_groups = [
+    OptionGroup("Goal Settings", [
+        CrystalsRequired
+    ]),
+
+    OptionGroup("Starting Stats", [
+        StartingLife,
+        StartingMagic,
+        StartingAttack,
+        StartingLives,
+
+    ]),
+
+    OptionGroup("Logic Settings", [
+        CrossLogic,
+        CandleLogic
+    ]),
+
+    OptionGroup("Item Settings", [
+        EarlyCandle,
+        RemoveMagicalKey,
+        ProgressiveJump
+    ]),
+
+    OptionGroup("World Settings", [
+        BetterBoots,
+        MoveDevil,
+        RemoveEarlyBoulder
+    ]),
+
+    OptionGroup("Location Settings", [
+        SpellLocations,
+        KeyLocations,
+        ShuffleQuestItems,
+        ShuffleStaticFairies
+    ]),
+
+    OptionGroup("Cosmetic Settings", [
+        RandomTunic,
+        RandomizePalaceTiles,
+        RandomizePalacePalettes
+
+    ]),
+
+    OptionGroup("Convenience Settings", [
+        FastSwamp,
+        KeepEXP,
+        BetterRespawn,
+        FastGreatPalace,
+        DeathMountainShortcut,
+        DisableLives
+
+    ]),
+
+    OptionGroup("Fun Settings", [
+        RandomLifeSpell
+    ])
+]
