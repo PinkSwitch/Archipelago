@@ -208,6 +208,20 @@ class ProgressiveJump(Toggle):
     display_name = "Progressive Jump"
 
 
+#TODO! Implement
+class SageRequirements(Choice):
+    """How many Magic Containers you need to obtain the items from the Sages.
+
+       None: You can get the item from all Sages with no extra Magic Containers.
+       Normal: Zero containers in West Hyrule, 1-4 in East Hyrule
+       Random: A completely random amount of containers for each Sage on both continents"""
+    display_name = "Sage Requirements"
+    option_none = 0
+    option_normal = 1
+    option_random = 2
+    default = 0
+
+
 @dataclass
 class Z2Options(PerGameCommonOptions):
     randomize_tunic_color: RandomTunic
@@ -238,6 +252,7 @@ class Z2Options(PerGameCommonOptions):
     randomize_palace_palettes: RandomizePalacePalettes
     randomize_palace_tiles: RandomizePalaceTiles
     progressive_jump: ProgressiveJump
+    sage_magic_requirements: SageRequirements
     #encounter_rate: EncounterRate figure this one out
 
 

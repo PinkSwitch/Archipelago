@@ -4,6 +4,7 @@ import threading
 from BaseClasses import Tutorial, MultiWorld
 from worlds.AutoWorld import World, WebWorld
 from .Options import Z2Options, z2_option_groups
+from .Items import item_table
 
 
 class Z2Web(WebWorld):
@@ -53,14 +54,15 @@ class CV2World(World):
     options_dataclass = Z2Options
     options: Z2Options
     generate_early = generate_early
+    # pre_fill = pre_fill
     create_items = create_items
     create_item = create_item
     create_regions = create_regions
+    set_rules = set_rules
     fill_slot_data = fill_slot_data
     modify_multidata = modify_multidata
     generate_output = generate_output
     get_filler_item_name = get_filler_item_name
-    set_rules = set_rules
     # connect_entrances = connect_entrances
     # write_spoiler_header = write_spoiler_header
 
