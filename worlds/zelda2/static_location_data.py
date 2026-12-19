@@ -1,0 +1,134 @@
+from typing import NamedTuple
+
+
+class LocationInformation(NamedTuple):  # In-game information used to define each Location in the ROM.
+    flag: int  # The location's flag/id number.
+    rom_address: int  # Address this item gets written to
+    use_ap_id: bool = False  # Whether this uses the game ID or not. game ID is 0 indexed instead of AP's 1-index
+
+#  Flags are indexed with the "world types", room ID, and which page of the room they're in, so these will fluctuate
+
+
+location_data_table = {
+    "West Hyrule: Open Cave Near Rauru": LocationInformation(0x32, 0x00),
+    "West Hyrule: Swamp Boulda Cave": LocationInformation(0x38, 0x00),
+    "West Hyrule: Southern Blocked Cave": LocationInformation(0x42, 0x00),
+    "West Hyrule: Northern Desert Cave": LocationInformation(0x83, 0x00),
+    "West Hyrule: Tantari Coast": LocationInformation(0x9D, 0x00),
+    "West Hyrule: Northern Forest": LocationInformation(0xA9, 0x00),
+    "West Hyrule: North Castle Cave": LocationInformation(0xB0, 0x00),
+    "West Hyrule: Saria Forest": LocationInformation(0xBD, 0x00),
+    "West Hyrule: Midoro Swamp Item Near Palace": LocationInformation(0xC9, 0x2C49F),
+    "West Hyrule: Western Swamp": LocationInformation(0xCA, 0x00),
+    "West Hyrule: Midoro Swamp Road": LocationInformation(0xE0, 0x2C4A0),
+    "West Hyrule: Southern Coast": LocationInformation(0xE1, 0x00),
+    "West Hyrule: Near King's Tomb": LocationInformation(0xE5, 0x00),
+
+    "Death Mountain: Platform Cave": LocationInformation(0x122, 0x2C4A1),
+    "Death Mountain: Stairway Cave": LocationInformation(0x133, 0x2C4A2),
+    "Death Mountain: Dead End": LocationInformation(0x14D, 0x2C4A3),
+    "Death Mountain: Final Treasure": LocationInformation(0x150, 0x00),
+    "Death Mountain: Boulder Pit": LocationInformation(0x16E, 0x00),
+
+    "Maze Island: Right Pit": LocationInformation(0x190, 0x00),
+    "Maze Island: Left Pit": LocationInformation(0x196, 0x00),
+    "Maze Island: Center Path": LocationInformation(0x1CE, 0x2C4A4),
+
+    "East Hyrule: Ocean Item": LocationInformation(0x21A, 0x00),
+    "East Hyrule: Central Cave": LocationInformation(0x22C, 0x00),
+    "East Hyrule: Swamp Cave": LocationInformation(0x234, 0x00),
+    "East Hyrule: Eastern Peninsula": LocationInformation(0x281, 0x00),
+    "East Hyrule: Lakeside Forest": LocationInformation(0x2B5, 0x00),
+    "East Hyrule: Southern Coast": LocationInformation(0x2BE, 0x00),
+    "East Hyrule: Coastal Forest": LocationInformation(0x29D, 0x00),
+    "East Hyrule: Swamp Item": LocationInformation(0x2C9, 0x00),
+    "East Hyrule: Near Nabooru": LocationInformation(0x2E0, 0x2C4A5),
+    "East Hyrule: Northeastern Coast": LocationInformation(0x2E1, 0x00),
+    "East Hyrule: Death Valley Entrance": LocationInformation(0x2FD, 0x2C4A6),
+    "East Hyrule: Death Valley Midway": LocationInformation(0x2FE, 0x00),
+
+    "Town of Nabooru: Fountain": LocationInformation(0x332, 0x2C4EA, True),
+    "West Hyrule: Item from Bagu": LocationInformation(0x37A, 0x2C4EB, True),
+    "Town of Saria: Item Under Table": LocationInformation(0x37F, 0x2C4E9, True),
+
+    "Town of Ruto: Wise Man": LocationInformation(0x392, 0x2C4E0, True),
+    "Town of Rauru: Wise Man": LocationInformation(0x396, 0x2C4DF, True),
+    "Town of Mido: Wise Man": LocationInformation(0x39A, 0x2C4E2, True),
+    "Town of Saria: Wise Man": LocationInformation(0x39E, 0x2C4E1, True),
+    "Town of Darunia: Wise Man": LocationInformation(0x3A2, 0x2C4E4, True),
+    "Town of Nabooru: Wise Man": LocationInformation(0x3A6, 0x2C4E3, True),
+    "Town of Kasuto: Wise Man": LocationInformation(0x3AA, 0x2C4E6, True),
+    "Town of New Kasuto: Wise Man": LocationInformation(0x3AE, 0x2C4E5, True),
+    "Town of Darunia: Sword Technician": LocationInformation(0x3B2, 0x2C4E8, True),
+    "Town of Mido: Sword Technician": LocationInformation(0x3B6, 0x2C4E7, True),
+    "Town of New Kasuto: Outskirts Shrine": LocationInformation(0x3BA, 0x00),
+    "Town of New Kasuto: Magic Lady's House": LocationInformation(0x3BE, 0x00),
+
+    "Parapa Palace: Stairwell Item": LocationInformation(0x400, 0x00),
+    "Parapa Palace: Near Knuckle Statue": LocationInformation(0x40C, 0x00),
+    "Parapa Palace: Stalfos Alcove": LocationInformation(0x40B, 0x00),
+    "Parapa Palace: Crumbling Bridge": LocationInformation(0x422, 0x00),
+    "Parapa Palace: Pedestal Item": LocationInformation(0x427, 0x00),
+    "Parapa Palace: Horsehead Drop": LocationInformation(0x432, 0x2C496),
+
+    "Midoro Palace: Lava Blocks": LocationInformation(0x441, 0x00),
+    "Midoro Palace: Falling Blocks Room": LocationInformation(0x452, 0x00),
+    "Midoro Palace: Pedestal Item": LocationInformation(0x457, 0x00),
+    "Midoro Palace: Stalfos Alcove": LocationInformation(0x45B, 0x00),
+    "Midoro Palace: Knuckle Statue": LocationInformation(0x474, 0x00),
+    "Midoro Palace: Twin Guma Room": LocationInformation(0x47C, 0x00),
+    "Midoro Palace: Precarious Item": LocationInformation(0x487, 0x00),
+    "Midoro Palace: Helmethead Drop": LocationInformation(0x48E, 0x2C497),
+
+    "Palace on the Sea: Entrance Ledge": LocationInformation(0x491, 0x00),
+    "Palace on the Sea: Crumbling Bridge": LocationInformation(0x49D, 0x00),
+    "Palace on the Sea: Gooma Drop": LocationInformation(0x4A2, 0x2C49A),
+    "Palace on the Sea: Crumbling Blocks Ledge": LocationInformation(0x4AA, 0x00),
+    "Palace on the Sea: Above Elevator": LocationInformation(0x4B9, 0x00),
+    "Palace on the Sea: Knuckle Blocks": LocationInformation(0x4BF, 0x00),
+    "Palace on the Sea: Past Triple Stalfos": LocationInformation(0x4CC, 0x00),
+    "Palace on the Sea: Block Ledge": LocationInformation(0x4D2, 0x00),
+    "Palace on the Sea: Blue Knuckle Alcove": LocationInformation(0x4D7, 0x00),
+    "Palace on the Sea: Bubble Secluded Item": LocationInformation(0x4DF, 0x00),
+    "Palace on the Sea: Knuckle Ledge": LocationInformation(0x4DC, 0x00),
+    "Palace on the Sea: Pedestal Item": LocationInformation(0x4F3, 0x00),
+
+    "Island Palace: Right Buried Item": LocationInformation(0x515, 0x00),
+    "Island Palace: Left Buried Item": LocationInformation(0x516, 0x00),
+    "Island Palace: Block Mountain Far": LocationInformation(0x51A, 0x00),
+    "Island Palace: Outdoors": LocationInformation(0x51D, 0x00),
+    "Island Palace: Pedestal Item": LocationInformation(0x528, 0x00),
+    "Island Palace: Lava Pits Central": LocationInformation(0x52E, 0x00),
+    "Island Palace: Knuckle Enclosure": LocationInformation(0x530, 0x00),
+    "Island Palace: Basement Columns": LocationInformation(0x535, 0x00),
+    "Island Palace: Rebonack Drop": LocationInformation(0x53E, 0x2C498),
+
+    "Maze Palace: Enclosed Alcove": LocationInformation(0x540, 0x00),
+    "Maze Palace: Upper Block Mountain Center Hole": LocationInformation(0x545, 0x00),
+    "Maze Palace: Upper Block Mountain Left Hole": LocationInformation(0x546, 0x00),
+    "Maze Palace: Stalfos Pit": LocationInformation(0x54A, 0x00),
+    "Maze Palace: Unicorn Head Flame Chamber": LocationInformation(0x55C, 0x00),
+    "Maze Palace: Upper Flame Chamber": LocationInformation(0x560, 0x00),
+    "Maze Palace: On Columns": LocationInformation(0x56D, 0x00),
+    "Maze Palace: Pedestal Item": LocationInformation(0x578, 0x00),
+    "Maze Palace: Block Mountain Basement": LocationInformation(0x586, 0x00),
+    "Maze Palace: Lower Flame Chamber": LocationInformation(0x588, 0x00),
+    "Maze Palace: Carock Drop": LocationInformation(0x576, 0x2C499),
+
+    "Three-Eye Rock Palace: Block Mountain": LocationInformation(0x591, 0x00),
+    "Three-Eye Rock Palace: Bubble Block Ledge": LocationInformation(0x59D, 0x00),
+    "Three-Eye Rock Palace: Knuckle Block Stairs": LocationInformation(0x5AE, 0x00),
+    "Three-Eye Rock Palace: Second Pit": LocationInformation(0x5B3, 0x00),
+    "Three-Eye Rock Palace: Pedestal Item": LocationInformation(0x5B4, 0x00),
+    "Three-Eye Rock Palace: Upper Rebonack Drop": LocationInformation(0x5B6, 0x2C49D),
+    "Three-Eye Rock Palace: Invisible Pit Dead End": LocationInformation(0x5B8, 0x00),
+    "Three-Eye Rock Palace: Lower Rebonack Drop": LocationInformation(0x5D2, 0x2C49E),
+    "Three-Eye Rock Palace: Fourth Pit": LocationInformation(0x5DB, 0x00),
+    "Three-Eye Rock Palace: Pre-Boss Pit": LocationInformation(0x5DC, 0x00),
+    "Three-Eye Rock Palace: Basement Blocks": LocationInformation(0x5E9, 0x00),
+    "Three-Eye Rock Palace: Barba Drop": LocationInformation(0x5EE, 0x2C49B),
+
+    "Great Palace: Past Lava Pits": LocationInformation(0x6A0, 0x00),
+    "Great Palace: Thunderbird Drop": LocationInformation(0x6D2, 0x2C49C),
+
+}

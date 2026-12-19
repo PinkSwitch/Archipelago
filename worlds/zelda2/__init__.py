@@ -4,7 +4,8 @@ import threading
 from BaseClasses import Tutorial, MultiWorld
 from worlds.AutoWorld import World, WebWorld
 from .Options import Z2Options, z2_option_groups
-from .Items import item_table
+from .Items import item_table, get_item_names_per_category
+from .static_location_data import get_location_groups, location_data_table
 
 
 class Z2Web(WebWorld):
@@ -43,7 +44,11 @@ class CV2World(World):
     origin_region_name = "North Castle"
 
     item_name_to_id = {item: item_table[item].code for item in item_table}
-    location_name_to_id = location_ids
+
+    locations_to_id = {}
+    for location in location_data_table:
+        locations_to_id[location] = location_data_table[location].flag
+
     item_name_groups = get_item_names_per_category()
     web = Z2Web()
     settings: typing.ClassVar[Z2Settings]
