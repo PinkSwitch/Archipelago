@@ -63,6 +63,8 @@ item_table: Dict[str, ItemData] = {
     "Small Key (Three-Eye Rock Palace)": ItemData("Keys", 0x2B, ItemClassification.progression, 0),
     "Small Key (Great Palace)": ItemData("Keys", 0x2C, ItemClassification.progression, 0),
 
+    "Progressive Jump Spell": ItemData("Spells", 0x2D, ItemClassification.progression, 0),
+
     "Triforce of Courage": ItemData("Events", None, ItemClassification.progression, 0),
 }
 

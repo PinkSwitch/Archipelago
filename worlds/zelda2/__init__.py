@@ -6,6 +6,7 @@ from worlds.AutoWorld import World, WebWorld
 from .Options import Z2Options, z2_option_groups
 from .Items import item_table, get_item_names_per_category
 from .static_location_data import get_location_groups, location_data_table
+from .generator_main import generate_early
 
 
 class Z2Web(WebWorld):
@@ -59,11 +60,11 @@ class CV2World(World):
     options_dataclass = Z2Options
     options: Z2Options
     generate_early = generate_early
-    # pre_fill = pre_fill
+    create_regions = create_regions
     create_items = create_items
     create_item = create_item
-    create_regions = create_regions
     set_rules = set_rules
+    pre_fill = pre_fill
     fill_slot_data = fill_slot_data
     modify_multidata = modify_multidata
     generate_output = generate_output
@@ -73,6 +74,7 @@ class CV2World(World):
 
     def __init__(self, multiworld: MultiWorld, player: int):
         self.rom_name_available_event = threading.Event()
+        self.is_ut_gen = False
         super().__init__(multiworld, player)
 
         self.location_cache = []

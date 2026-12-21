@@ -29,7 +29,6 @@ class CandleLogic(Choice):
     default = 2
 
 
-#TODO! Implement
 class EarlyCandle(Toggle):
     """If enabled, you'll be guaranteed to find the Candle early within your own world."""
     display_name = "Early Candle"
