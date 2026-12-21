@@ -69,6 +69,7 @@ location_data_table = {
     "Parapa Palace: Stairwell Item": LocationInformation(0x400, 0x00),
     "Parapa Palace: Near Knuckle Statue": LocationInformation(0x40C, 0x00),
     "Parapa Palace: Stalfos Alcove": LocationInformation(0x40B, 0x00),
+    "Parapa Palace: Center Elevator": LocationInformation(0x418, 0x2C829),
     "Parapa Palace: Crumbling Bridge": LocationInformation(0x422, 0x00),
     "Parapa Palace: Pedestal Item": LocationInformation(0x427, 0x00),
     "Parapa Palace: Horsehead Drop": LocationInformation(0x432, 0x2C810),
@@ -130,7 +131,10 @@ location_data_table = {
     "Three-Eye Rock Palace: Basement Blocks": LocationInformation(0x5E9, 0x00),
     "Three-Eye Rock Palace: Barba Drop": LocationInformation(0x5EE, 0x2C815),
 
+    "Great Palace: West Wing Elevator Secret #2": LocationInformation(0x666, 0x2C849),  # Sram 7071
+    "Great Palace: Lava Blocks": LocationInformation(0x6AC, 0x2C84A),  # Sram 70EC
     "Great Palace: Past Lava Pits": LocationInformation(0x6A0, 0x00),
+    "Great Palace: Double Bubble Item": LocationInformation(0x6C8, 0x2C84B),  # Sram 711A
     "Great Palace: Thunderbird Drop": LocationInformation(0x6D2, 0x2C816),
 
 }
