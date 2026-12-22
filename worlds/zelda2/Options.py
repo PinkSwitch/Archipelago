@@ -104,9 +104,9 @@ class SpellLocations(Choice):
 
 
 #TODO! Implement
-class CrystalsRequired(Range):
-    """How many Crystals need to be set into palaces to order the Great Palace"""
-    display_name = "Crystals Required"
+class PalaceCrystals(Range):
+    """How many Crystals need to be set into palaces to enter the Great Palace"""
+    display_name = "Great Palace Crystals"
     range_start = 0
     range_end = 6
     default = 6
@@ -221,6 +221,36 @@ class SageRequirements(Choice):
     default = 0
 
 
+#TODO! Implement
+class AddBossKeys(Toggle):
+    """If enabled, the locked door after every boss will be moved before the boss room instead of after it.
+       This door will require that palace's Boss Key instead of a regular key, and cannot be opened
+       with the Magical Key. Boss Keys will be added, and there will be one less Small Key per Palace."""
+    display_name = "Add Boss Keys"
+
+
+#TODO! Implement
+class GetItemsAsFairy(DefaultOnToggle):
+    """If disabled, you won't be able to collect any items in Fairy form.
+       This means that Jump will be required over fairy for some items."""
+    display_name = "Collect Items As Fairy"
+
+
+#TODO! Implement
+class LinkCrystals(Range):
+    """How many Crystals need to be set into palaces to fight Dark Link."""
+    display_name = "Dark Link Crystals"
+    range_start = 0
+    range_end = 6
+    default = 0
+
+
+#TODO! Implement
+class ShuffleHiddenBottles(Toggle):
+    """Randomizes the hidden Magic Bottles that can be found in Palaces."""
+    display_name = "Shuffle Hidden Bottles"
+
+
 @dataclass
 class Z2Options(PerGameCommonOptions):
     randomize_tunic_color: RandomTunic
@@ -235,7 +265,7 @@ class Z2Options(PerGameCommonOptions):
     shuffle_quest_items: ShuffleQuestItems
     keep_exp_on_game_over: KeepEXP
     spell_locations: SpellLocations
-    crystals_required: CrystalsRequired
+    great_palace_crystals: PalaceCrystals
     key_locations: KeyLocations
     remove_magical_key: RemoveMagicalKey
     disable_lives: DisableLives
@@ -252,12 +282,16 @@ class Z2Options(PerGameCommonOptions):
     randomize_palace_tiles: RandomizePalaceTiles
     progressive_jump: ProgressiveJump
     sage_magic_requirements: SageRequirements
-    #encounter_rate: EncounterRate figure this one out
+    add_boss_keys: AddBossKeys
+    get_items_as_fairy: GetItemsAsFairy
+    shuffle_hidden_bottles: ShuffleHiddenBottles
+    #encounter_rate: EncounterRate figure this one out, MAKE IT A PERCENT
 
 
 z2_option_groups = [
     OptionGroup("Goal Settings", [
-        CrystalsRequired
+        PalaceCrystals,
+        LinkCrystals
     ]),
 
     OptionGroup("Starting Stats", [
@@ -282,14 +316,16 @@ z2_option_groups = [
     OptionGroup("World Settings", [
         BetterBoots,
         MoveDevil,
-        RemoveEarlyBoulder
+        RemoveEarlyBoulder,
+        AddBossKeys
     ]),
 
     OptionGroup("Location Settings", [
         SpellLocations,
         KeyLocations,
         ShuffleQuestItems,
-        ShuffleStaticFairies
+        ShuffleStaticFairies,
+        ShuffleHiddenBottles
     ]),
 
     OptionGroup("Cosmetic Settings", [
