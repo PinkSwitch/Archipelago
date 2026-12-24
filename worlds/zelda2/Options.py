@@ -247,7 +247,8 @@ class LinkCrystals(Range):
 
 #TODO! Implement
 class ShuffleHiddenBottles(Toggle):
-    """Randomizes the hidden Magic Bottles that can be found in Palaces."""
+    """Randomizes the hidden Magic Bottles that can be found in Palaces.
+       Note: Some Bottles will be moved so to not have overlapping flags."""
     display_name = "Shuffle Hidden Bottles"
 
 
