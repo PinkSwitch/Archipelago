@@ -65,6 +65,14 @@ item_table: Dict[str, ItemData] = {
 
     "Progressive Jump Spell": ItemData("Spells", 0x2D, ItemClassification.progression, 0),
 
+    "Boss Key (Parapa Palace)": ItemData("Boss Keys", 0x2E, ItemClassification.progression, 0),
+    "Boss Key (Midoro Palace)": ItemData("Boss Keys", 0x2F, ItemClassification.progression, 0),
+    "Boss Key (Island Palace)": ItemData("Boss Keys", 0x30, ItemClassification.progression, 0),
+    "Boss Key (Maze Palace)": ItemData("Boss Keys", 0x31, ItemClassification.progression, 0),
+    "Boss Key (Palace on the Sea)": ItemData("Boss Keys", 0x32, ItemClassification.progression, 0),
+    "Boss Key (Three-Eye Rock Palace)": ItemData("Boss Keys", 0x33, ItemClassification.progression, 0),
+    "Boss Key (Great Palace)": ItemData("Boss Keys", 0x34, ItemClassification.progression, 0),
+
     "Triforce of Courage": ItemData("Events", None, ItemClassification.progression, 0),
 }
 
