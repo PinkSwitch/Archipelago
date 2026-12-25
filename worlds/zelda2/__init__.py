@@ -36,7 +36,7 @@ class Z2Settings(settings.Group):
     rom_file: RomFile = RomFile(RomFile.copy_to)
 
 
-class CV2World(World):
+class Z2World(World):
     """Princess Zelda has fallen into a deep sleep. Link must journey across the land while being hunted
        by Ganon's minions and seek out 6 Palaces in order to find the Triforce of Courage and revive her."""
     game = "Zelda II: The Adventure of Link"
@@ -74,7 +74,27 @@ class CV2World(World):
 
     def __init__(self, multiworld: MultiWorld, player: int):
         self.rom_name_available_event = threading.Event()
-        self.is_ut_gen = False
         super().__init__(multiworld, player)
 
         self.location_cache = []
+        self.is_ut_gen = False
+        self.palace_keys = {
+            "Parapa Palace": 4,
+            "Midoro Palace": 5,
+            "Island Palace": 5,
+            "Maze Palace": 7,
+            "Palace on the Sea": 6,
+            "Three-Eye Rock Palace": 3,
+            "Great Palace": 0
+        }
+
+        self.container_requirements = {
+            "Rauru": 0,
+            "Ruto": 0,
+            "Saria": 0,
+            "Mido": 0,
+            "Nabooru": 1,
+            "Darunia": 2,
+            "Kasuto": 4,
+            "New Kasuto": 3
+        }
