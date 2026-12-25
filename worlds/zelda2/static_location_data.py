@@ -169,3 +169,37 @@ location_data_table = {
     "Great Palace: Final Drop Left Column": LocationInformation(0x6D7, 0x2C855),
 
 }
+
+
+def get_location_groups():
+    location_groups = {
+        "West Hyrule": set(),
+        "East Hyrule": set(),
+        "Death Mountain": set(),
+        "Maze Island": set(),
+
+        "Parapa Palace": set(),
+        "Midoro Palace": set(),
+        "Island Palace": set(),
+        "Maze Palace": set(),
+        "Palace on the Sea": set(),
+        "Three-Eye Rock Palace": set(),
+        "Great Palace": set(),
+
+        "Town of Rauru": set(),
+        "Town of Ruto": set(),
+        "Town of Saria": set(),
+        "Town of Mido": set(),
+
+        "Town of Nabooru": set(),
+        "Town of Darunia": set(),
+        "Town of New Kasuto": set(),
+        "Town of Kasuto": set(),
+    }
+
+    for location in location_data_table:
+        group = location.split(":")[0]
+        if group in location_groups:
+            location_groups[group].add(location)
+
+    return location_groups

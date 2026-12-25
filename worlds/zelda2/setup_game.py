@@ -15,3 +15,7 @@ def setup_gamevars(world):
         for town in world.container_requirements:
             #  Roll a random amount of 0-4 containers per town
             world.container_requirements[town] = world.random.randint(0, 4)
+
+    if world.options.remove_magical_key:
+        #  If Magical Key is off, generate 8 Three-Eye keys
+        world.palace_keys["Three-Eye Rock"] = 8
