@@ -252,6 +252,18 @@ class ShuffleHiddenBottles(Toggle):
     display_name = "Shuffle Hidden Bottles"
 
 
+#TODO! Implement
+class DisableEXPDrain(Toggle):
+    """If enabled, enemies will never drain your EXP on contact."""
+    display_name = "Disable EXP Drain"
+
+
+#TODO! Implement
+class DisableLowHealthAlarm(Toggle):
+    """Disables the beeping alarm when at low health."""
+    display_name = "Disable Low Health Beep"
+
+
 @dataclass
 class Z2Options(PerGameCommonOptions):
     randomize_tunic_color: RandomTunic
@@ -287,6 +299,8 @@ class Z2Options(PerGameCommonOptions):
     get_items_as_fairy: GetItemsAsFairy
     shuffle_hidden_bottles: ShuffleHiddenBottles
     #encounter_rate: EncounterRate figure this one out, MAKE IT A PERCENT
+    disable_low_health_beep: DisableLowHealthAlarm
+    no_exp_drain: DisableEXPDrain
 
 
 z2_option_groups = [
@@ -342,7 +356,9 @@ z2_option_groups = [
         BetterRespawn,
         FastGreatPalace,
         DeathMountainShortcut,
-        DisableLives
+        DisableLives,
+        DisableLowHealthAlarm,
+        DisableEXPDrain
 
     ]),
 
