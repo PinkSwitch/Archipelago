@@ -152,10 +152,20 @@ location_data_table = {
     "Three-Eye Rock Palace: Barba Drop": LocationInformation(0x5EE, 0x2C815),
     "Three-Eye Rock Palace: Basement Bridge": LocationInformation(0x5FC, 0x2C844),
 
+    "Great Palace: Statues Hall Left Before Elevator": LocationInformation(0x62E, 0x2C84C),
+    "Great Palace: Wesy Wing Elevator Secret Statue": LocationInformation(0x642, 0x2C84E),
+    "Great Palace: East Wing Elevator Secret Statue": LocationInformation(0x645, 0x2C84D),
+    "Great Palace: Unicorn Hallway Statue": LocationInformation(0x658, 0x2C84F),
     "Great Palace: West Wing Elevator Secret #2": LocationInformation(0x666, 0x2C849),  # Sram 7071
+    "Great Palace: Lower Left Elevator Before Pit Secret Statue": LocationInformation(0x682, 0x2C851),
+    "Great Palace: Lower West Wing Right Block Pile": LocationInformation(0x688, 0x2C852),
+    "Great Palace: Lower Elevator Secret Statue": LocationInformation(0x68E, 0x2C850),
     "Great Palace: Lava Blocks": LocationInformation(0x6AC, 0x2C84A),  # Sram 70EC
     "Great Palace: Past Lava Pits": LocationInformation(0x6A0, 0x00),
+    "Great Palace: Double Crumble Corner": LocationInformation(0x6B7, 0x2C853),
     "Great Palace: Double Bubble Item": LocationInformation(0x6C8, 0x2C84B),  # Sram 711A
     "Great Palace: Thunderbird Drop": LocationInformation(0x6D2, 0x2C816),
+    "Great Palace: Final Drop Right Column": LocationInformation(0x6D6, 0x2C854),
+    "Great Palace: Final Drop Left Column": LocationInformation(0x6D7, 0x2C855),
 
 }
