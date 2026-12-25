@@ -130,7 +130,7 @@ class KeyLocations(Choice):
 class RemoveMagicalKey(Toggle):
     """Removes the Magical Key from the item pool.
        This will place extra keys to Three-Eye Rock if Key Locations are set to shuffled or keysanity,
-       but this option will be forcible disabled if Key Locations is set to normal."""
+       but this option will be forcibly disabled if Key Locations is set to normal."""
     display_name = "Remove Magical Key"
 
 
@@ -213,11 +213,11 @@ class SageRequirements(Choice):
 
        None: You can get the item from all Sages with no extra Magic Containers.
        Normal: Zero containers in West Hyrule, 1-4 in East Hyrule
-       Random: A completely random amount of containers for each Sage on both continents"""
+       Random Containers: A completely random amount of containers for each Sage on both continents"""
     display_name = "Sage Requirements"
     option_none = 0
     option_normal = 1
-    option_random = 2
+    option_random_containers = 2
     default = 0
 
 
@@ -279,6 +279,7 @@ class Z2Options(PerGameCommonOptions):
     keep_exp_on_game_over: KeepEXP
     spell_locations: SpellLocations
     great_palace_crystals: PalaceCrystals
+    dark_link_crystals: LinkCrystals
     key_locations: KeyLocations
     remove_magical_key: RemoveMagicalKey
     disable_lives: DisableLives

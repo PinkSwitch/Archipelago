@@ -6,7 +6,7 @@ from worlds.AutoWorld import World, WebWorld
 from .Options import Z2Options, z2_option_groups
 from .Items import item_table, get_item_names_per_category
 from .static_location_data import get_location_groups, location_data_table
-from .generator_main import generate_early
+from .generator_main import generate_early, create_regions
 
 
 class Z2Web(WebWorld):
@@ -46,9 +46,9 @@ class Z2World(World):
 
     item_name_to_id = {item: item_table[item].code for item in item_table}
 
-    locations_to_id = {}
+    location_name_to_id = {}
     for location in location_data_table:
-        locations_to_id[location] = location_data_table[location].flag
+        location_name_to_id[location] = location_data_table[location].flag
 
     item_name_groups = get_item_names_per_category()
     web = Z2Web()
@@ -61,14 +61,14 @@ class Z2World(World):
     options: Z2Options
     generate_early = generate_early
     create_regions = create_regions
-    create_items = create_items
-    create_item = create_item
-    set_rules = set_rules
-    pre_fill = pre_fill
-    fill_slot_data = fill_slot_data
-    modify_multidata = modify_multidata
-    generate_output = generate_output
-    get_filler_item_name = get_filler_item_name
+    #create_items = create_items
+    #create_item = create_item
+    #set_rules = set_rules
+    #pre_fill = pre_fill
+    #fill_slot_data = fill_slot_data
+    #modify_multidata = modify_multidata
+    #generate_output = generate_output
+    #get_filler_item_name = get_filler_item_name
     # connect_entrances = connect_entrances
     # write_spoiler_header = write_spoiler_header
 
