@@ -12,6 +12,7 @@ class LocationInformation(NamedTuple):  # In-game information used to define eac
 location_data_table = {
     "West Hyrule: Open Cave Near Rauru": LocationInformation(0x32, 0x00),
     "West Hyrule: Swamp Boulda Cave": LocationInformation(0x38, 0x00),
+    "West Hyrule: Rauru Boulder Cave": LocationInformation(0x42, 0x00),
     "West Hyrule: Isolated Beach Forest": LocationInformation(0x54, 0x2C822),  # Sram 717A, should be obj EE
     "West Hyrule: Forest Near Northwestern Cave Exit": LocationInformation(0x56, 0x2C821),  # Sram id 7178, should be obj 6D
     "West Hyrule: Northern Desert Cave": LocationInformation(0x83, 0x00),

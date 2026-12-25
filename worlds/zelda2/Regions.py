@@ -45,12 +45,14 @@ def init_areas(world: "Z2World") -> None:
                ]
 
     world.multiworld.regions += regions
-    create_locations(world, active_regions)
+    create_locations(world, regions)
     connect_regions(world)
 
 
 def create_locations(world, active_regions):
     from .static_location_data import location_data_table
+    from .Locations import get_locations
+
     all_locations = get_locations(world)
 
     for location in all_locations:
