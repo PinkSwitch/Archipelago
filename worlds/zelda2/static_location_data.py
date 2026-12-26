@@ -154,7 +154,7 @@ location_data_table = {
     "Three-Eye Rock Palace: Basement Bridge": LocationInformation(0x5FC, 0x2C844),
 
     "Great Palace: Statues Hall Left Before Elevator": LocationInformation(0x62E, 0x2C84C),
-    "Great Palace: Wesy Wing Elevator Secret Statue": LocationInformation(0x642, 0x2C84E),
+    "Great Palace: West Wing Elevator Secret Statue": LocationInformation(0x642, 0x2C84E),
     "Great Palace: East Wing Elevator Secret Statue": LocationInformation(0x645, 0x2C84D),
     "Great Palace: Unicorn Hallway Statue": LocationInformation(0x658, 0x2C84F),
     "Great Palace: West Wing Elevator Secret #2": LocationInformation(0x666, 0x2C849),  # Sram 7071

@@ -11,6 +11,9 @@ class LocationData(NamedTuple):
 
 
 def get_locations(world: "Z2World") -> List[LocationData]:
+    #  invert the option's bool to determine if these are real
+    create_quest_items = not bool(world.options.shuffle_quest_items.value)
+
     location_table: List[LocationData] = [
         LocationData("Western Hyrule - Northern", "West Hyrule: Northern Forest"),
         LocationData("Western Hyrule - Northern", "West Hyrule: North Castle Cave"),
@@ -132,5 +135,32 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Great Palace", "Great Palace: Past Lava Pits"),
         LocationData("Great Palace", "Great Palace: Thunderbird Drop")
     ]
+    # ---------------------------
+    # Quest Items
+    location_table += [
+        LocationData("Western Hyrule - Central", "West Hyrule: Item from Bagu", create_quest_items),
+        LocationData("Saria Town", "Town of Saria: Item Under Table", create_quest_items),
+        LocationData("Nabooru Town", "Town of Nabooru: Fountain", create_quest_items),
+    ]
+    # -----------------------------------------
+    # Static  Fairies
+    if world.options.shuffle_static_fairies:
+        location_table += [
+            LocationData("Western Hyrule - Central", "West Hyrule: Forest Near Northwestern Cave Exit"),
+            LocationData("Western Hyrule - Central", "West Hyrule: Isolated Beach Forest"),
+            LocationData("Eastern Hyrule - Central", "East Hyrule: Forest Near Western Lake"),
+
+            LocationData("Parapa Palace", "Parapa Palace: Center Elevator"),
+            LocationData("Great Palace", "Great Palace: Lava Blocks"),
+            LocationData("Great Palace", "Great Palace: Double Bubble Item"),
+        ]
+
+        if not world.options.faster_great_palace:
+            #  Cut off if the shortcut is enabled
+            location_table += [
+                LocationData("Great Palace", "Great Palace: West Wing Elevator Secret #2"),
+            ]
+    # -------------------------------------
+    # Hidden Bottles
 
     return location_table
