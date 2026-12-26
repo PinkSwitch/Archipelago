@@ -1,5 +1,5 @@
 from .Options import SageRequirements, KeyLocations
-from .generator_main import create_evnt_item
+from .generator_main import set_classifications
 
 
 def setup_game(world):
@@ -25,18 +25,20 @@ def setup_game(world):
         #  If Magical Key is off, generate 8 Three-Eye keys
         world.palace_keys["Three-Eye Rock"] = 8
 
+    if world.options.add_boss_keys:
+        for dungeon in world.palace_keys:
+            #  Subtract 1 key from the Key Counts since the Boss Key replaces it.
+            world.palace_keys[dungeon] = world.palace_keys[dungeon] - 1
+
 
 def place_locked(world, location, item, as_event=False) -> None:
     #  Locked Location helper mainly to truncate long locked location lines
     # Loc name, item name, and whether to make it as an Event or not
-    if as_event:
-        world.get_location(location).place_locked_item(create_evnt_item(item))
-    else:
-        world.get_location(location).place_locked_item(world.create_item(item))
+    world.get_location(location).place_locked_item(set_classifications(world, item, as_event))
 
 
 def place_static_items(world) -> None:
-    from .Options import SpellLocations, KeyLocations
+    from .Options import SpellLocations
 
     if not world.options.shuffle_quest_items:
         place_locked(world, "West Hyrule: Item from Bagu", "Bagu's Letter", True)

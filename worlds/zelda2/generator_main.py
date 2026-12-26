@@ -1,3 +1,10 @@
+from BaseClasses import Item, ItemClassification
+from .Items import item_table
+
+class Z2Item(Item):
+    game: str = "Zelda II: The Adventure of Link"
+
+
 def generate_early(world) -> None:
     from .setup_game import setup_game
     if hasattr(world.multiworld, "re_gen_passthrough"):  # If UT
@@ -18,3 +25,18 @@ def create_regions(world) -> None:
 
     init_areas(world)
     place_static_items(world)
+
+
+def create_item(world, name: str) -> Z2Item:
+    data = set_classifications(world, name)
+    return Z2Item(name, data.classification, data.code, world.player)
+
+
+def set_classifications(world, name, as_event=False) -> Z2Item:
+    item_data = item_table[name]
+
+    item = Z2Item(name, item_data.classification, item_data.code, world.player)
+    if as_event:
+        item.code = None
+
+    return item

@@ -54,7 +54,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Maze Island", "Maze Island: Left Pit"),
         LocationData("Maze Island", "Maze Island: Center Path"),
 
-        LocationData("Rauro Town", "Town of Rauru: Wise Man"),
+        LocationData("Rauru Town", "Town of Rauru: Wise Man"),
         LocationData("Ruto Town", "Town of Ruto: Wise Man"),
         LocationData("Saria Town", "Town of Saria: Wise Man"),
         LocationData("Saria Town", "Town of Saria: Item Under Table", create_quest_items),

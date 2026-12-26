@@ -6,7 +6,7 @@ from worlds.AutoWorld import World, WebWorld
 from .Options import Z2Options, z2_option_groups
 from .Items import item_table, get_item_names_per_category
 from .static_location_data import get_location_groups, location_data_table
-from .generator_main import generate_early, create_regions
+from .generator_main import generate_early, create_regions, create_item
 
 
 class Z2Web(WebWorld):
@@ -62,7 +62,7 @@ class Z2World(World):
     generate_early = generate_early
     create_regions = create_regions
     #create_items = create_items
-    #create_item = create_item
+    create_item = create_item
     #set_rules = set_rules
     #pre_fill = pre_fill
     #fill_slot_data = fill_slot_data
@@ -85,7 +85,7 @@ class Z2World(World):
             "Maze Palace": 7,
             "Palace on the Sea": 6,
             "Three-Eye Rock Palace": 3,
-            "Great Palace": 0
+            "Great Palace": 1
         }
 
         self.container_requirements = {
