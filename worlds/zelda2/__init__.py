@@ -70,7 +70,7 @@ class Z2World(World):
     #generate_output = generate_output
     #get_filler_item_name = get_filler_item_name
     # connect_entrances = connect_entrances
-    # write_spoiler_header = write_spoiler_header
+    #write_spoiler_header = write_spoiler_header
 
     def __init__(self, multiworld: MultiWorld, player: int):
         self.rom_name_available_event = threading.Event()

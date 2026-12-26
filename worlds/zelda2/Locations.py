@@ -28,6 +28,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Western Hyrule - Central", "West Hyrule: Midoro Swamp Road"),
         LocationData("Western Hyrule - Southeast Coast", "West Hyrule: Southern Coast"),
         LocationData("Western Hyrule - Southeast Coast", "West Hyrule: Near King's Tomb"),
+        LocationData("Western Hyrule - Central", "West Hyrule: Item from Bagu", create_quest_items),
 
         LocationData("Eastern Hyrule - Central", "East Hyrule: Coastal Forest"),
         LocationData("Eastern Hyrule - Central", "East Hyrule: Central Cave"),
@@ -56,11 +57,12 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Rauro Town", "Town of Rauru: Wise Man"),
         LocationData("Ruto Town", "Town of Ruto: Wise Man"),
         LocationData("Saria Town", "Town of Saria: Wise Man"),
-        LocationData("Saria Town", "Town of Saria: Wise Man"),
+        LocationData("Saria Town", "Town of Saria: Item Under Table", create_quest_items),
         LocationData("Mido Town", "Town of Mido: Wise Man"),
         LocationData("Mido Town", "Town of Mido: Sword Technician"),
 
         LocationData("Nabooru Town", "Town of Nabooru: Wise Man"),
+        LocationData("Nabooru Town", "Town of Nabooru: Fountain", create_quest_items),
         LocationData("Darunia Town", "Town of Darunia: Wise Man"),
         LocationData("Darunia Town", "Town of Darunia: Sword Technician"),
         LocationData("Kasuto Town", "Town of Kasuto: Wise Man"),
@@ -134,13 +136,6 @@ def get_locations(world: "Z2World") -> List[LocationData]:
 
         LocationData("Great Palace", "Great Palace: Past Lava Pits"),
         LocationData("Great Palace", "Great Palace: Thunderbird Drop")
-    ]
-    # ---------------------------
-    # Quest Items
-    location_table += [
-        LocationData("Western Hyrule - Central", "West Hyrule: Item from Bagu", create_quest_items),
-        LocationData("Saria Town", "Town of Saria: Item Under Table", create_quest_items),
-        LocationData("Nabooru Town", "Town of Nabooru: Fountain", create_quest_items),
     ]
     # -----------------------------------------
     # Static  Fairies
