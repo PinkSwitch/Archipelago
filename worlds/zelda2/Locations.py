@@ -162,5 +162,49 @@ def get_locations(world: "Z2World") -> List[LocationData]:
             ]
     # -------------------------------------
     # Hidden Bottles
+    if world.options.shuffle_hidden_bottles:
+        location_table += [
+            LocationData("Parapa Palace", "Parapa Palace: Corridor Statue"),
+
+            LocationData("Midoro Palace", "Midoro Palace: Entrance Statue"),
+            LocationData("Midoro Palace", "Midoro Palace: Stairway Statue"),
+            LocationData("Midoro Palace", "Midoro Palace: Block Stairs Hidden Item"),
+
+            LocationData("Island Palace", "Island Palace: Entrance Statue"),
+            LocationData("Island Palace", "Island Palace: Block Mountain First Block"),
+            LocationData("Island Palace", "Island Palace: Elevator Statues Left Statue"),
+
+            LocationData("Maze Palace", "Maze Palace: Entrance Statue"),
+            LocationData("Maze Palace", "Maze Palace: Unicorn Flame Chamber Center Block"),
+            LocationData("Maze Palace", "Maze Palace: Upper Flame Chamber Center Block"),
+            LocationData("Maze Palace", "Maze Palace: Basement Blocks First Block"),
+
+            LocationData("Palace on the Sea", "Palace on the Sea: Orange Knuckle Stairway Statue"),
+            LocationData("Palace on the Sea", "Palace on the Sea: Boss Elevator Central Wall Behind Statue"),
+            LocationData("Palace on the Sea", "Palace on the Sea: Statue Near Teaser"),
+            LocationData("Palace on the Sea", "Palace on the Sea: Below Triple Stalfos Fourth Block Line"),
+            LocationData("Palace on the Sea", "Palace on the Sea: Dead End Alcove In Block"),
+
+            LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Entrance Statue"),
+            LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Pits Statue"),
+            LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Statue After Hidden Pit"),
+            LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Basement Blocks Far Left"),
+            LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Basement Bridge"),
+
+            LocationData("Great Palace", "Great Palace: Final Drop Right Column"),
+            LocationData("Great Palace", "Great Palace: Final Drop Left Column"),
+        ]
+
+        if not world.options.faster_great_palace:
+            location_table += [
+                LocationData("Great Palace", "Great Palace: Statues Hall Left Before Elevator"),
+                LocationData("Great Palace", "Great Palace: West Wing Elevator Secret Statue"),
+                LocationData("Great Palace", "Great Palace: East Wing Elevator Secret Statue"),
+                LocationData("Great Palace", "Great Palace: Unicorn Hallway Statue"),
+                LocationData("Great Palace", "Great Palace: Lower Left Elevator Before Pit Secret Statue"),
+                LocationData("Great Palace", "Great Palace: Lower West Wing Right Block Pile"),
+                LocationData("Great Palace", "Great Palace: Lower Elevator Secret Statue"),
+                LocationData("Great Palace", "Great Palace: Double Crumble Corner"),
+            ]
 
     return location_table
