@@ -55,8 +55,15 @@ def create_items(world) -> None:
 
     filler_location_count = len(world.multiworld.get_unfilled_locations(world.player)) - len(pool)
 
-    for i in range(filler_location_count - 2):  # Leave a couple spaces open for Emergency glyphs
+    for i in range(filler_location_count):
         item = set_classifications(world, get_filler_item_name(world))
         pool.append(item)
 
     world.multiworld.itempool += pool
+
+
+def get_filler_item_name(world) -> str:
+    filler_pool = ["P-Bag (50)", "P-Bag (100)", "P-Bag (200)", "P-Bag (500)", "Small Magic Jar", "Large Magic Jar"]
+    filler_item = world.random.choice(filler_pool)
+
+    return filler_item
