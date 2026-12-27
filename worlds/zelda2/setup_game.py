@@ -92,13 +92,13 @@ def place_static_items(world) -> None:
         place_locked(world, "Three-Eye Rock Palace: Lower Rebonack Drop", "Small Key (Three-Eye Rock Palace)")
 
         if not world.options.add_boss_keys:
-            place_locked(world, "Parapa Palace: Horsehead Drop", "Small Key (Parapa Palace")
+            place_locked(world, "Parapa Palace: Horsehead Drop", "Small Key (Parapa Palace)")
             place_locked(world, "Midoro Palace: Helmethead Drop", "Small Key (Midoro Palace)")
-            place_locked(world, "Island Palace: Rebonack Drop", "Small Key (Island Palace")
-            place_locked(world, "Maze Palace: Carock Drop", "Small Key (Maze Palace")
-            place_locked(world, "Palace on the Sea: Gooma Drop", "Small Key (Palace on the Sea")
-            place_locked(world, "Three-Eye Rock Palace: Barba Drop", "Small Key (Three-Eye Rock Palace")
-            place_locked(world, "Great Palace: Thunderbird Drop", "Small Key (Great Palace")
+            place_locked(world, "Island Palace: Rebonack Drop", "Small Key (Island Palace)")
+            place_locked(world, "Maze Palace: Carock Drop", "Small Key (Maze Palace)")
+            place_locked(world, "Palace on the Sea: Gooma Drop", "Small Key (Palace on the Sea)")
+            place_locked(world, "Three-Eye Rock Palace: Barba Drop", "Small Key (Three-Eye Rock Palace)")
+            place_locked(world, "Great Palace: Thunderbird Drop", "Small Key (Great Palace)")
 
     place_locked(world, "Parapa Palace: Crystal Shrine", "Crystal Set")
     place_locked(world, "Midoro Palace: Crystal Shrine", "Crystal Set")

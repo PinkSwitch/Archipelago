@@ -76,6 +76,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Parapa Palace", "Parapa Palace: Crumbling Bridge"),
         LocationData("Parapa Palace", "Parapa Palace: Pedestal Item"),
         LocationData("Parapa Palace", "Parapa Palace: Horsehead Drop"),
+        LocationData("Parapa Palace", "Parapa Palace: Crystal Shrine", True),
 
         LocationData("Midoro Palace", "Midoro Palace: Lava Blocks"),
         LocationData("Midoro Palace", "Midoro Palace: Falling Blocks Room"),
@@ -85,6 +86,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Midoro Palace", "Midoro Palace: Twin Guma Room"),
         LocationData("Midoro Palace", "Midoro Palace: Precarious Item"),
         LocationData("Midoro Palace", "Midoro Palace: Helmethead Drop"),
+        LocationData("Midoro Palace", "Midoro Palace: Crystal Shrine", True),
 
         LocationData("Island Palace", "Island Palace: Right Buried Item"),
         LocationData("Island Palace", "Island Palace: Left Buried Item"),
@@ -95,6 +97,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Island Palace", "Island Palace: Knuckle Enclosure"),
         LocationData("Island Palace", "Island Palace: Basement Columns"),
         LocationData("Island Palace", "Island Palace: Rebonack Drop"),
+        LocationData("Island Palace", "Island Palace: Crystal Shrine", True),
 
         LocationData("Maze Palace", "Maze Palace: Enclosed Alcove"),
         LocationData("Maze Palace", "Maze Palace: Upper Block Mountain Center Hole"),
@@ -107,6 +110,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Maze Palace", "Maze Palace: Basement Blocks"),
         LocationData("Maze Palace", "Maze Palace: Lower Flame Chamber"),
         LocationData("Maze Palace", "Maze Palace: Carock Drop"),
+        LocationData("Maze Palace", "Maze Palace: Crystal Shrine", True),
 
         LocationData("Palace on the Sea", "Palace on the Sea: Entrance Ledge"),
         LocationData("Palace on the Sea", "Palace on the Sea: Crumbling Bridge"),
@@ -120,6 +124,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Palace on the Sea", "Palace on the Sea: Bubble Secluded Item"),
         LocationData("Palace on the Sea", "Palace on the Sea: Knuckle Ledge"),
         LocationData("Palace on the Sea", "Palace on the Sea: Pedestal Item"),
+        LocationData("Palace on the Sea", "Palace on the Sea: Crystal Shrine", True),
 
         LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Block Mountain"),
         LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Bubble Block Ledge"),
@@ -133,9 +138,11 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Pre-Boss Pit"),
         LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Basement Blocks"),
         LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Barba Drop"),
+        LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Crystal Shrine", True),
 
         LocationData("Great Palace", "Great Palace: Past Lava Pits"),
-        LocationData("Great Palace", "Great Palace: Thunderbird Drop")
+        LocationData("Great Palace", "Great Palace: Thunderbird Drop"),
+        LocationData("Great Palace", "Great Palace: Dark Link", True)
     ]
     # -----------------------------------------
     # Static  Fairies

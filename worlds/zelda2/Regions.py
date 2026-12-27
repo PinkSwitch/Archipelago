@@ -1,5 +1,8 @@
 from BaseClasses import Location, Region
 from typing import TYPE_CHECKING
+from .Options import RemoveEarlyBoulder
+from rule_builder.rules import HasAll, HasAny, Has, CanReachLocation, HasGroupUnique, OptionFilter
+from rule_builder.field_resolvers import FromOption
 
 if TYPE_CHECKING:
     from . import Z2World
@@ -70,3 +73,10 @@ def create_locations(world, active_regions):
             location_id = location_data_table[location.name].flag
 
         region.locations.append(Z2Location(world.player, location.name, location_id, region))
+
+
+def connect_regions(world):
+    from .Rules import long_caves, can_jump
+    world.get_region("Western Hyrule - Northern").add_exits({"Western Hyrule - Northeast Coast", "Western Hyrule - Central", "Rauru Town", "Ruto Town"}, {
+        "Western Hyrule - Central": Has("Hammer", options=[OptionFilter(RemoveEarlyBoulder, False)], filtered_resolution=True) |
+                                    (long_caves & can_jump)})

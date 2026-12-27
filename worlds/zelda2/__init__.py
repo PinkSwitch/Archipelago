@@ -42,7 +42,7 @@ class Z2World(World):
     game = "Zelda II: The Adventure of Link"
     option_definitions = Z2Options
     data_version = 1
-    origin_region_name = "North Castle"
+    origin_region_name = "Western Hyrule - Northern"
 
     item_name_to_id = {item: item_table[item].code for item in item_table}
 

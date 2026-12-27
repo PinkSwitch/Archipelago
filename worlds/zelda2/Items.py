@@ -74,6 +74,7 @@ item_table: Dict[str, ItemData] = {
     "Boss Key (Great Palace)": ItemData("Boss Keys", 0x34, ItemClassification.progression, 0),
 
     "Triforce of Courage": ItemData("Events", None, ItemClassification.progression, 0),
+    "Crystal Set": ItemData("Events", None, ItemClassification.progression, 0),
 }
 
 
