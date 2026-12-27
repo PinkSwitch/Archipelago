@@ -1,7 +1,7 @@
 from BaseClasses import Location, Region
 from typing import TYPE_CHECKING
-from .Options import RemoveEarlyBoulder, BetterBoots, MoveDevil, CrossLogic, PalaceCrystals
-from rule_builder.rules import Has, OptionFilter
+from .Options import RemoveEarlyBoulder, BetterBoots, MoveDevil, CrossLogic, PalaceCrystals, DeathMountainShortcut
+from rule_builder.rules import Has, OptionFilter, False_
 from rule_builder.field_resolvers import FromOption
 
 if TYPE_CHECKING:
@@ -98,7 +98,7 @@ def connect_regions(world):
     world.get_region("Death Mountain").add_exits({"Saria Town", "Death Mountain - Main", "Western Hyrule - Southeast Coast"}, {
         "Saria Town": Has("Bagu's Letter") | can_fly,
         "Death Mountain - Main": long_caves,
-        #"Western Hyrule - Southeast Coast": (False, options=[OptionFilter(DeathMountainShortcut, True)], filtered_resolution=True)
+        "Western Hyrule - Southeast Coast": False_(options=[OptionFilter(DeathMountainShortcut, True)], filtered_resolution=True)
     })
 
     world.get_region("Death Mountain - Main").add_exits({"Death Mountain", "Western Hyrule - Southeast Coast"}, {

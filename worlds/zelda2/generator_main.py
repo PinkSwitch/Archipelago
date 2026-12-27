@@ -40,3 +40,23 @@ def set_classifications(world, name, as_event=False) -> Z2Item:
         item.code = None
 
     return item
+
+
+def create_items(world) -> None:
+    from .modules.generator_items import create_conditional_items
+    pool = []
+    for name, data in item_table.items():
+        #  First we fill the base pool, all items as set in the Items file
+        for _ in range(data.default_count):
+            item = set_classifications(world, name)
+            pool.append(item)
+
+    create_conditional_items(world, pool)
+
+    filler_location_count = len(world.multiworld.get_unfilled_locations(world.player)) - len(pool)
+
+    for i in range(filler_location_count - 2):  # Leave a couple spaces open for Emergency glyphs
+        item = set_classifications(world, get_filler_item_name(world))
+        pool.append(item)
+
+    world.multiworld.itempool += pool

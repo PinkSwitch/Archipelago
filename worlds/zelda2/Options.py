@@ -76,7 +76,6 @@ class StartingLives(Range):
     default = 3
 
 
-#TODO! Implement
 class ShuffleQuestItems(Toggle):
     """Adds Bagu's Letter, the Mirror, and Water into the item pool."""
     display_name = "Shuffle Quest Items"
@@ -126,7 +125,6 @@ class KeyLocations(Choice):
     default = 0
 
 
-#TODO! Implement
 class RemoveMagicalKey(Toggle):
     """Removes the Magical Key from the item pool.
        This will place extra keys to Three-Eye Rock if Key Locations are set to shuffled or keysanity,

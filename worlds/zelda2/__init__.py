@@ -6,7 +6,7 @@ from worlds.AutoWorld import World, WebWorld
 from .Options import Z2Options, z2_option_groups
 from .Items import item_table, get_item_names_per_category
 from .static_location_data import get_location_groups, location_data_table
-from .generator_main import generate_early, create_regions, create_item
+from .generator_main import generate_early, create_regions, create_item, create_items, get_filler_item_name
 
 
 class Z2Web(WebWorld):
@@ -61,14 +61,14 @@ class Z2World(World):
     options: Z2Options
     generate_early = generate_early
     create_regions = create_regions
-    #create_items = create_items
+    create_items = create_items
     create_item = create_item
     #set_rules = set_rules
     #pre_fill = pre_fill
     #fill_slot_data = fill_slot_data
     #modify_multidata = modify_multidata
     #generate_output = generate_output
-    #get_filler_item_name = get_filler_item_name
+    get_filler_item_name = get_filler_item_name
     # connect_entrances = connect_entrances
     #write_spoiler_header = write_spoiler_header
 
