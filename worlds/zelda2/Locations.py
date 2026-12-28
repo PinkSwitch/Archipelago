@@ -44,11 +44,11 @@ def get_locations(world: "Z2World") -> List[LocationData]:
         LocationData("Eastern Hyrule - Death Valley Entrance", "East Hyrule: Death Valley Entrance"),
         LocationData("Eastern Hyrule - Death Valley", "East Hyrule: Death Valley Midway"),
 
-        LocationData("Death Mountain", "Death Mountain: Platform Cave"),
-        LocationData("Death Mountain", "Death Mountain: Stairway Cave"),
-        LocationData("Death Mountain", "Death Mountain: Dead End"),
-        LocationData("Death Mountain", "Death Mountain: Final Treasure"),
-        LocationData("Death Mountain", "Death Mountain: Boulder Pit"),
+        LocationData("Death Mountain - Main", "Death Mountain: Platform Cave"),
+        LocationData("Death Mountain - Main", "Death Mountain: Stairway Cave"),
+        LocationData("Death Mountain - Main", "Death Mountain: Dead End"),
+        LocationData("Death Mountain - Main", "Death Mountain: Final Treasure"),
+        LocationData("Death Mountain - Main", "Death Mountain: Boulder Pit"),
 
         LocationData("Maze Island", "Maze Island: Right Pit"),
         LocationData("Maze Island", "Maze Island: Left Pit"),
@@ -171,6 +171,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
             LocationData("Midoro Palace", "Midoro Palace: Entrance Statue"),
             LocationData("Midoro Palace", "Midoro Palace: Stairway Statue"),
             LocationData("Midoro Palace", "Midoro Palace: Block Stairs Hidden Item"),
+            LocationData("Midoro Palace", "Midoro Palace: Item Room Statue"),
 
             LocationData("Island Palace", "Island Palace: Entrance Statue"),
             LocationData("Island Palace", "Island Palace: Block Mountain First Block"),
@@ -186,6 +187,7 @@ def get_locations(world: "Z2World") -> List[LocationData]:
             LocationData("Palace on the Sea", "Palace on the Sea: Statue Near Teaser"),
             LocationData("Palace on the Sea", "Palace on the Sea: Below Triple Stalfos Fourth Block Line"),
             LocationData("Palace on the Sea", "Palace on the Sea: Dead End Alcove In Block"),
+            LocationData("Palace on the Sea", "Palace on the Sea: Item Room Statue"),
 
             LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Entrance Statue"),
             LocationData("Three-Eye Rock Palace", "Three-Eye Rock Palace: Pits Statue"),

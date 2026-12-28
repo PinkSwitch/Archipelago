@@ -8,13 +8,11 @@ class RandomTunic(Toggle):
     display_name = "Randomize Tunic Color"
 
 
-#TODO! Implement
 class CrossLogic(DefaultOnToggle):
     """If enabled, you will be expected to have the Cross to enter any areas with invivisible enemies."""
     display_name = "Cross Logic"
 
 
-#TODO! Implement
 class CandleLogic(Choice):
     """Sets the logical expectation for having the Candle before entering caves.
        The cave leading to Parapa is always in logic, regardless of this setting

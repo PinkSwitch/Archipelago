@@ -80,6 +80,7 @@ location_data_table = {
     "Midoro Palace: Entrance Statue": LocationInformation(0x43F, 0x2C82B),
     "Midoro Palace: Lava Blocks": LocationInformation(0x441, 0x00),
     "Midoro Palace: Falling Blocks Room": LocationInformation(0x452, 0x00),
+    "Midoro Palace: Item Room Statue": LocationInformation(0x454, 0x2C833),
     "Midoro Palace: Pedestal Item": LocationInformation(0x457, 0x00),
     "Midoro Palace: Stalfos Alcove": LocationInformation(0x45B, 0x00),
     "Midoro Palace: Knuckle Statue": LocationInformation(0x474, 0x00),
@@ -104,6 +105,7 @@ location_data_table = {
     "Palace on the Sea: Knuckle Ledge": LocationInformation(0x4DC, 0x00),
     "Palace on the Sea: Below Triple Stalfos Fourth Block Line": LocationInformation(0x4ED, 0x2C831),
     "Palace on the Sea: Dead End Alcove In Block": LocationInformation(0x4EA, 0x2C832),
+    "Palace on the Sea: Item Room Statue": LocationInformation(0x4F0, 0x2C834),
     "Palace on the Sea: Pedestal Item": LocationInformation(0x4F3, 0x00),
 
     "Island Palace: Entrance Statue": LocationInformation(0x507, 0x2C839),

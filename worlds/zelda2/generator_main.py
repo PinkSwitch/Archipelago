@@ -1,6 +1,7 @@
 from BaseClasses import Item, ItemClassification
 from .Items import item_table
 
+
 class Z2Item(Item):
     game: str = "Zelda II: The Adventure of Link"
 
@@ -67,3 +68,8 @@ def get_filler_item_name(world) -> str:
     filler_item = world.random.choice(filler_pool)
 
     return filler_item
+
+
+def set_rules(world) -> None:
+    from .Rules import set_location_rules
+    set_location_rules(world)
