@@ -74,6 +74,7 @@ def create_locations(world, active_regions):
         else:
             location_id = location_data_table[location.name].flag
         #  Build key pools
+        built_location = Z2Location(world.player, location.name, location_id, region)
         if world.options.key_locations == KeyLocations.option_shuffled:
             key_pools = {"Parapa Palace": world.parapa_locations,
                          "Midoro Palace": world.midoro_locations,
@@ -82,11 +83,11 @@ def create_locations(world, active_regions):
                          "Palace on the Sea": world.ocean_locations,
                          "Three-Eye Rock Palace": world.three_eye_locations,
                          "Great Palace": world.great_locations}
-            if "Palace" in location.region:
+            if "Palace" in location.region and location_id:
                 dungeon = location.region.split(":")[0]
-                key_pools[dungeon].append(Z2Location(world.player, location.name, location_id, region))
+                key_pools[dungeon].append(built_location)
 
-        region.locations.append(Z2Location(world.player, location.name, location_id, region))
+        region.locations.append(built_location)
 
 
 def connect_regions(world):

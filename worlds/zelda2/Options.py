@@ -86,7 +86,6 @@ class KeepEXP(Toggle):
     display_name = "Keep EXP"
 
 
-#TODO! Implement
 class SpellLocations(Choice):
     """Determines where Spells can be found.
 
@@ -109,7 +108,6 @@ class PalaceCrystals(Range):
     default = 6
 
 
-#TODO! Implement
 class KeyLocations(Choice):
     """Determines where Keys can be found.
 

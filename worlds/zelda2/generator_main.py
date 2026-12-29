@@ -71,11 +71,11 @@ def create_items(world) -> None:
 
     create_conditional_items(world, pool)
 
-    #if world.options.key_locations == KeyLocations.option_shuffled:
-     #   pre_filled_items = (pre_filled_items + world.palace_keys["Parapa Palace"] +
-      #                      world.palace_keys["Midoro Palace"] + world.palace_keys["Island Palace"] +
-       #                     world.palace_keys["Maze Palace"] + world.palace_keys["Palace on the Sea"] +
-        #                    world.palace_keys["Three-Eye Rock Palace"] + world.palace_keys["Great Palace"])
+    if world.options.key_locations == KeyLocations.option_shuffled:
+        pre_filled_items = (pre_filled_items + world.palace_keys["Parapa Palace"] +
+                            world.palace_keys["Midoro Palace"] + world.palace_keys["Island Palace"] +
+                            world.palace_keys["Maze Palace"] + world.palace_keys["Palace on the Sea"] +
+                            world.palace_keys["Three-Eye Rock Palace"] + world.palace_keys["Great Palace"])
 
     filler_location_count = len(world.multiworld.get_unfilled_locations(world.player)) - len(pool) - pre_filled_items
 
@@ -100,7 +100,7 @@ def set_rules(world) -> None:
 
 def get_pre_fill_items(world) -> list[Z2Item]:
     pre_fill_items = (world.parapa_key_pool + world.midoro_key_pool + world.island_key_pool + world.maze_key_pool +
-                      world.ocean_key_pool + world.hidden_key_pool + world.great_key_pool)
+                      world.ocean_key_pool + world.hidden_key_pool)
     return pre_fill_items
 
 

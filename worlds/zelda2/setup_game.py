@@ -28,7 +28,7 @@ def setup_game(world):
     if world.options.add_boss_keys:
         for dungeon in world.palace_keys:
             #  Subtract 1 key from the Key Counts since the Boss Key replaces it.
-            world.palace_keys[dungeon] = world.palace_keys[dungeon] - 1
+            world.palace_keys[dungeon] = max(0, world.palace_keys[dungeon] - 1)
 
     world.parapa_key_pool = [world.create_item("Small Key (Parapa Palace)")] * world.palace_keys["Parapa Palace"]
     world.midoro_key_pool = [world.create_item("Small Key (Midoro Palace)")] * world.palace_keys["Midoro Palace"]

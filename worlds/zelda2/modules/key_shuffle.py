@@ -27,5 +27,4 @@ def shuffle_palace_keys(world) -> None:
         for item in items:
             base_state.remove(item)
         base_state.sweep_for_advancements()
-        print("A")
-        fill_restrictive(world.multiworld, base_state, locs, items)
+        fill_restrictive(world.multiworld, base_state, locs, items, lock=True)

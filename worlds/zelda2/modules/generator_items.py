@@ -23,11 +23,11 @@ def create_conditional_items(world, pool) -> None:
                      world.create_item("Spell Spell"),
                      world.create_item("Thunder Spell")])
 
-        if world.options.progressive_jump_spell:
+        if world.options.progressive_jump:
             pool.extend([world.create_item("Progressive Jump Spell") for _ in range(2)])
         else:
-            pool.extend([world.create_item("Jump Spell")],
-                        world.create_item("Fairy Spell"))
+            pool.extend([world.create_item("Jump Spell"),
+                        world.create_item("Fairy Spell")])
     ########
     if world.options.add_boss_keys:
         pool.extend([world.create_item("Boss Key (Parapa Palace"),
@@ -39,4 +39,4 @@ def create_conditional_items(world, pool) -> None:
 
     if world.options.key_locations == KeyLocations.option_keysanity:
         for dungeon in world.palace_keys:
-            pool.extend([world.create_item(f"Small Key ({dungeon})")] * world.palace_keys[dungeon])
+            pool.extend([world.create_item(f"Small Key ({dungeon})") for _ in range(world.palace_keys[dungeon])])
