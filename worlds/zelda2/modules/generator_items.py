@@ -13,7 +13,7 @@ def create_conditional_items(world, pool) -> None:
     if not world.options.disable_lives:
         #  Generate a random number of lives between starting value and 9 if they didn't opt out of lives outright
         lives_count = world.random.randint(0, 9 - world.options.starting_lives.value)
-        pool.extend([world.create_item("1-Up Doll")] * lives_count)
+        pool.extend([world.create_item("1-Up Doll") for _ in range(lives_count)])
 
     if world.options.spell_locations == SpellLocations.option_anywhere:
         pool.extend([world.create_item("Shield Spell"),
@@ -24,7 +24,7 @@ def create_conditional_items(world, pool) -> None:
                      world.create_item("Thunder Spell")])
 
         if world.options.progressive_jump_spell:
-            pool.extend([world.create_item("Progressive Jump Spell")] * 2)
+            pool.extend([world.create_item("Progressive Jump Spell") for _ in range(2)])
         else:
             pool.extend([world.create_item("Jump Spell")],
                         world.create_item("Fairy Spell"))

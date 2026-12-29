@@ -1,5 +1,7 @@
-from BaseClasses import Item, ItemClassification
+from BaseClasses import Item
 from .Items import item_table
+from .Options import SpellLocations, KeyLocations
+from .modules.key_shuffle import shuffle_palace_keys
 
 
 class Z2Item(Item):
@@ -14,7 +16,21 @@ def generate_early(world) -> None:
 
         passthrough = world.multiworld.re_gen_passthrough["Zelda II: The Adventure of Link"]
         world.is_ut_gen = True
-        # world.starting_glyph = passthrough["starting_glyph"] TODO: FILL WHEN SLOT DATA
+        world.container_requirements = passthrough["sage_containers"]
+        world.options.add_boss_keys.value = passthrough["add_boss_keys"]
+        world.options.great_palace_crystals.value = passthrough["palace_crystals"]
+        world.options.cross_logic.value = passthrough["cross_logic"]
+        world.options.candle_logic.value = passthrough["candle_logic"]
+        world.options.shuffle_quest_items.value = passthrough["shuffle_quest_items"]
+        world.options.dark_link_crystals.value = passthrough["link_crystals"]
+        world.options.better_boots.value = passthrough["better_boots"]
+        world.options.move_river_devil.value = passthrough["move_devil"]
+        world.options.remove_early_boulder.value = passthrough["remove_early_boulder"]
+        world.options.death_mountain_shortcut.value = passthrough["mountain_shortcut"]
+        world.options.faster_great_palace.value = passthrough["fast_palace"]
+        world.options.shuffle_static_fairies.value = passthrough["static_fairies"]
+        world.options.get_items_as_fairy.value = passthrough["items_as_fairy"]
+        world.options.shuffle_hidden_bottles.value = passthrough["hidden_bottles"]
 
     setup_game(world)
     world.auth_id = world.random.getrandbits(32)
@@ -44,6 +60,7 @@ def set_classifications(world, name, as_event=False) -> Z2Item:
 
 
 def create_items(world) -> None:
+    pre_filled_items = 0
     from .modules.generator_items import create_conditional_items
     pool = []
     for name, data in item_table.items():
@@ -54,7 +71,13 @@ def create_items(world) -> None:
 
     create_conditional_items(world, pool)
 
-    filler_location_count = len(world.multiworld.get_unfilled_locations(world.player)) - len(pool)
+    #if world.options.key_locations == KeyLocations.option_shuffled:
+     #   pre_filled_items = (pre_filled_items + world.palace_keys["Parapa Palace"] +
+      #                      world.palace_keys["Midoro Palace"] + world.palace_keys["Island Palace"] +
+       #                     world.palace_keys["Maze Palace"] + world.palace_keys["Palace on the Sea"] +
+        #                    world.palace_keys["Three-Eye Rock Palace"] + world.palace_keys["Great Palace"])
+
+    filler_location_count = len(world.multiworld.get_unfilled_locations(world.player)) - len(pool) - pre_filled_items
 
     for i in range(filler_location_count):
         item = set_classifications(world, get_filler_item_name(world))
@@ -73,3 +96,14 @@ def get_filler_item_name(world) -> str:
 def set_rules(world) -> None:
     from .Rules import set_location_rules
     set_location_rules(world)
+
+
+def get_pre_fill_items(world) -> list[Z2Item]:
+    pre_fill_items = (world.parapa_key_pool + world.midoro_key_pool + world.island_key_pool + world.maze_key_pool +
+                      world.ocean_key_pool + world.hidden_key_pool + world.great_key_pool)
+    return pre_fill_items
+
+
+def pre_fill(world) -> None:
+    if world.options.key_locations == KeyLocations.option_shuffled:
+        shuffle_palace_keys(world)

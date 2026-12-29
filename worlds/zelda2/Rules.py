@@ -154,8 +154,6 @@ def set_location_rules(world):
                  maze_logic["Maze Palace: Basement Blocks First Block"])
         set_rule(world.get_location("Maze Palace: Unicorn Flame Chamber Center Block"),
                  maze_logic["Maze Palace: Unicorn Flame Chamber Center Block"])
-        set_rule(world.get_location("Maze Palace: Upper Flame Chamber Center Block"),
-                 maze_logic["Maze Palace: Upper Flame Chamber Center Block"])
 # ----------------------------
 # OCEAN PALACE
     ocean_logic["Palace on the Sea: Entrance Ledge"] = can_fly
@@ -308,7 +306,7 @@ def set_location_rules(world):
         if world.options.shuffle_hidden_bottles:
             set_rule(world.get_location("Great Palace: Statues Hall Left Before Elevator"), great_palace_logic["Great Palace: Statues Hall Left Before Elevator"])
             set_rule(world.get_location("Great Palace: West Wing Elevator Secret Statue"), great_palace_logic["Great Palace: West Wing Elevator Secret Statue"])
-            set_rule(world.get_location("Great Palace: Double Crumble Corner"), great_palace_logic["Great Palace: Double Crumble Corne"])
+            set_rule(world.get_location("Great Palace: Double Crumble Corner"), great_palace_logic["Great Palace: Double Crumble Corner"])
             set_rule(world.get_location("Great Palace: Lower West Wing Right Block Pile"), great_palace_logic["Great Palace: Lower West Wing Right Block Pile"])
             set_rule(world.get_location("Great Palace: East Wing Elevator Secret Statue"), great_palace_logic["Great Palace: East Wing Elevator Secret Statue"])
             set_rule(world.get_location("Great Palace: Lower Left Elevator Before Pit Secret Statue"), great_palace_logic["Great Palace: Lower Left Elevator Before Pit Secret Statue"])

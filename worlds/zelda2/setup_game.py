@@ -30,6 +30,14 @@ def setup_game(world):
             #  Subtract 1 key from the Key Counts since the Boss Key replaces it.
             world.palace_keys[dungeon] = world.palace_keys[dungeon] - 1
 
+    world.parapa_key_pool = [world.create_item("Small Key (Parapa Palace)")] * world.palace_keys["Parapa Palace"]
+    world.midoro_key_pool = [world.create_item("Small Key (Midoro Palace)")] * world.palace_keys["Midoro Palace"]
+    world.island_key_pool = [world.create_item("Small Key (Island Palace)")] * world.palace_keys["Island Palace"]
+    world.maze_key_pool = [world.create_item("Small Key (Maze Palace)")] * world.palace_keys["Maze Palace"]
+    world.ocean_key_pool = [world.create_item("Small Key (Palace on the Sea)")] * world.palace_keys["Palace on the Sea"]
+    world.hidden_key_pool = [world.create_item("Small Key (Three-Eye Rock Palace)")] * world.palace_keys["Three-Eye Rock Palace"]
+    world.great_key_pool = [world.create_item("Small Key (Great Palace)")] * world.palace_keys["Great Palace"]
+
 
 def place_locked(world, location, item, as_event=False) -> None:
     #  Locked Location helper mainly to truncate long locked location lines
@@ -45,20 +53,27 @@ def place_static_items(world) -> None:
         place_locked(world, "Town of Saria: Item Under Table", "Mirror", True)
         place_locked(world, "Town of Nabooru: Fountain", "Water", True)
 
-    if world.options.spell_locations == SpellLocations.option_normal:
-        place_locked(world, "Town of Rauru: Wise Man", "Shield Spell")
-        place_locked(world, "Town of Saria: Wise Man", "Life Spell")
-        place_locked(world, "Town of Nabooru: Wise Man", "Fire Spell")
-        place_locked(world, "Town of Darunia: Wise Man", "Reflect Spell")
-        place_locked(world, "Town of New Kasuto: Wise Man", "Spell Spell")
-        place_locked(world, "Town of Kasuto: Wise Man", "Thunder Spell")
+    spell_locations = ["Town of Rauru: Wise Man", "Town of Ruto: Wise Man", "Town of Saria: Wise Man",
+                       "Town of Mido: Wise Man", "Town of Nabooru: Wise Man", "Town of Darunia: Wise Man",
+                       "Town of New Kasuto: Wise Man", "Town of Kasuto: Wise Man"]
+
+    if world.options.spell_locations == SpellLocations.option_shuffled:
+        world.random.shuffle(spell_locations)
+
+    if world.options.spell_locations != SpellLocations.option_anywhere:
+        place_locked(world, spell_locations[0], "Shield Spell")
+        place_locked(world, spell_locations[2], "Life Spell")
+        place_locked(world, spell_locations[4], "Fire Spell")
+        place_locked(world, spell_locations[5], "Reflect Spell")
+        place_locked(world, spell_locations[6], "Spell Spell")
+        place_locked(world, spell_locations[7], "Thunder Spell")
 
         if world.options.progressive_jump:
-            place_locked(world, "Town of Ruto: Wise Man", "Progressive Jump Spell")
-            place_locked(world, "Town of Mido: Wise Man", "Progressive Jump Spell")
+            place_locked(world, spell_locations[1], "Progressive Jump Spell")
+            place_locked(world, spell_locations[3], "Progressive Jump Spell")
         else:
-            place_locked(world, "Town of Ruto: Wise Man", "Jump Spell")
-            place_locked(world, "Town of Mido: Wise Man", "Fairy Spell")
+            place_locked(world, spell_locations[1], "Jump Spell")
+            place_locked(world, spell_locations[3], "Fairy Spell")
 
     if world.options.key_locations == KeyLocations.option_normal:
         place_locked(world, "Parapa Palace: Stalfos Alcove", "Small Key (Parapa Palace)")

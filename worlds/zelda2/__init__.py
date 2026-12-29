@@ -7,7 +7,7 @@ from .Options import Z2Options, z2_option_groups
 from .Items import item_table, get_item_names_per_category
 from .static_location_data import get_location_groups, location_data_table
 from .generator_main import (generate_early, create_regions, create_item, create_items, get_filler_item_name,
-                             set_rules)
+                             set_rules, pre_fill, get_pre_fill_items)
 
 
 class Z2Web(WebWorld):
@@ -65,7 +65,8 @@ class Z2World(World):
     create_items = create_items
     create_item = create_item
     set_rules = set_rules
-    #pre_fill = pre_fill
+    pre_fill = pre_fill
+    get_pre_fill_items = get_pre_fill_items
     #fill_slot_data = fill_slot_data
     #modify_multidata = modify_multidata
     #generate_output = generate_output
@@ -79,6 +80,13 @@ class Z2World(World):
 
         self.location_cache = []
         self.is_ut_gen = False
+        self.parapa_locations = []
+        self.midoro_locations = []
+        self.island_locations = []
+        self.maze_locations = []
+        self.ocean_locations = []
+        self.three_eye_locations = []
+        self.great_locations = []
         self.palace_keys = {
             "Parapa Palace": 4,
             "Midoro Palace": 5,

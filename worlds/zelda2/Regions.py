@@ -1,6 +1,7 @@
 from BaseClasses import Location, Region
 from typing import TYPE_CHECKING
-from .Options import RemoveEarlyBoulder, BetterBoots, MoveDevil, CrossLogic, PalaceCrystals, DeathMountainShortcut
+from .Options import (RemoveEarlyBoulder, BetterBoots, MoveDevil, CrossLogic, PalaceCrystals, DeathMountainShortcut,
+                      KeyLocations)
 from rule_builder.rules import Has, OptionFilter, False_
 from rule_builder.field_resolvers import FromOption
 
@@ -72,6 +73,18 @@ def create_locations(world, active_regions):
             location_id = None
         else:
             location_id = location_data_table[location.name].flag
+        #  Build key pools
+        if world.options.key_locations == KeyLocations.option_shuffled:
+            key_pools = {"Parapa Palace": world.parapa_locations,
+                         "Midoro Palace": world.midoro_locations,
+                         "Island Palace": world.island_locations,
+                         "Maze Palace": world.maze_locations,
+                         "Palace on the Sea": world.ocean_locations,
+                         "Three-Eye Rock Palace": world.three_eye_locations,
+                         "Great Palace": world.great_locations}
+            if "Palace" in location.region:
+                dungeon = location.region.split(":")[0]
+                key_pools[dungeon].append(Z2Location(world.player, location.name, location_id, region))
 
         region.locations.append(Z2Location(world.player, location.name, location_id, region))
 
