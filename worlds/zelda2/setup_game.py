@@ -23,7 +23,7 @@ def setup_game(world):
 
     if world.options.remove_magical_key:
         #  If Magical Key is off, generate 8 Three-Eye keys
-        world.palace_keys["Three-Eye Rock"] = 8
+        world.palace_keys["Three-Eye Rock Palace"] = 6
 
     if world.options.add_boss_keys:
         for dungeon in world.palace_keys:

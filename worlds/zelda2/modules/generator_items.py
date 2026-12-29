@@ -30,12 +30,12 @@ def create_conditional_items(world, pool) -> None:
                         world.create_item("Fairy Spell")])
     ########
     if world.options.add_boss_keys:
-        pool.extend([world.create_item("Boss Key (Parapa Palace"),
-                     world.create_item("Boss Key (Midoro Palace"),
-                     world.create_item("Boss Key (Island Palace"),
-                     world.create_item("Boss Key (Maze Palace"),
-                     world.create_item("Boss Key (Palace on the Sea"),
-                     world.create_item("Boss Key (Three-Eye Rock Palace")])
+        pool.extend([world.create_item("Boss Key (Parapa Palace)"),
+                     world.create_item("Boss Key (Midoro Palace)"),
+                     world.create_item("Boss Key (Island Palace)"),
+                     world.create_item("Boss Key (Maze Palace)"),
+                     world.create_item("Boss Key (Palace on the Sea)"),
+                     world.create_item("Boss Key (Three-Eye Rock Palace)")])
 
     if world.options.key_locations == KeyLocations.option_keysanity:
         for dungeon in world.palace_keys:

@@ -1,7 +1,7 @@
-from rule_builder.rules import Has, CanReachLocation
+from rule_builder.rules import Has, CanReachLocation, Rule, Any
 
 
-def key_logic(dungeon: str, count: int) -> Has:
+def key_logic(dungeon: str, count: int) -> Rule[Any]:
     rule = Has(f"Small Key ({dungeon})", count) | Has("Magical Key")
     return rule
 
@@ -54,7 +54,7 @@ def set_key_logic(world) -> tuple:
     }
 
     if world.options.add_boss_keys:
-        island_logic["Island Palace: Rebonack Drop"] &= Has("Boss Key (Island Palace")
+        island_logic["Island Palace: Rebonack Drop"] &= Has("Boss Key (Island Palace)")
         island_logic["Island Palace: Lava Pits Central"] = key_logic("Island Palace", 3)
         island_logic["Island Palace: Pedestal Item"] = key_logic("Island Palace", 4)
     else:
@@ -110,30 +110,30 @@ def set_key_logic(world) -> tuple:
         ocean_logic["Palace on the Sea: Crystal Shrine"] &= key_logic("Palace on the Sea", 6)
     ####################################
     if world.options.add_boss_keys:
-        three_keys_to_boss = 4
+        three_keys_to_boss = 3
     else:
-        three_keys_to_boss = 5
+        three_keys_to_boss = 4
     three_logic = {
         "Three-Eye Rock Palace: Pits Statue": key_logic("Three-Eye Rock Palace", 1),
         "Three-Eye Rock Palace: Statue After Hidden Pit": key_logic("Three-Eye Rock Palace", 1),
-        "Three-Eye Rock Palace: Knuckle Block Stairs": key_logic("Three-Eye Rock Palace", 6),
+        "Three-Eye Rock Palace: Knuckle Block Stairs": key_logic("Three-Eye Rock Palace", three_keys_to_boss + 1),
         "Three-Eye Rock Palace: Second Pit": key_logic("Three-Eye Rock Palace", 1),
-        "Three-Eye Rock Palace: Pedestal Item": key_logic("Three-Eye Rock Palace", three_keys_to_boss + 3),
+        "Three-Eye Rock Palace: Pedestal Item": key_logic("Three-Eye Rock Palace", three_keys_to_boss + 2),
         "Three-Eye Rock Palace: Upper Rebonack Drop": key_logic("Three-Eye Rock Palace", three_keys_to_boss + 1),
         "Three-Eye Rock Palace: Invisible Pit Dead End": key_logic("Three-Eye Rock Palace", three_keys_to_boss + 1),
-        "Three-Eye Rock Palace: Lower Rebonack Drop": key_logic("Three-Eye Rock Palace", 7),
+        "Three-Eye Rock Palace: Lower Rebonack Drop": key_logic("Three-Eye Rock Palace", 5),
         "Three-Eye Rock Palace: Fourth Pit": key_logic("Three-Eye Rock Palace", 1),
-        "Three-Eye Rock Palace: Pre-Boss Pit": key_logic("Three-Eye Rock Palace", 7),
-        "Three-Eye Rock Palace: Basement Blocks": key_logic("Three-Eye Rock Palace", 5),
-        "Three-Eye Rock Palace: Basement Blocks Far Left": key_logic("Three-Eye Rock Palace", 5),
-        "Three-Eye Rock Palace: Barba Drop": key_logic("Three-Eye Rock Palace", 7),
-        "Three-Eye Rock Palace: Basement Bridge": key_logic("Three-Eye Rock Palace", 7),
+        "Three-Eye Rock Palace: Pre-Boss Pit": key_logic("Three-Eye Rock Palace", 5),
+        "Three-Eye Rock Palace: Basement Blocks": key_logic("Three-Eye Rock Palace", 4),
+        "Three-Eye Rock Palace: Basement Blocks Far Left": key_logic("Three-Eye Rock Palace", 4),
+        "Three-Eye Rock Palace: Barba Drop": key_logic("Three-Eye Rock Palace", 5),
+        "Three-Eye Rock Palace: Basement Bridge": key_logic("Three-Eye Rock Palace", 5),
         "Three-Eye Rock Palace: Crystal Shrine": CanReachLocation("Three-Eye Rock Palace: Barba Drop")
     }
 
     if world.options.add_boss_keys:
         three_logic["Three-Eye Rock Palace: Barba Drop"] &= Has("Boss Key (Three-Eye Rock Palace)")
     else:
-        three_logic["Three-Eye Rock Palace: Crystal Shrine"] &= key_logic("Three-Eye Rock", 8)
+        three_logic["Three-Eye Rock Palace: Crystal Shrine"] &= key_logic("Three-Eye Rock Palace", 6)
 
     return parapa_logic, midoro_logic, island_logic, maze_logic, ocean_logic, three_logic
