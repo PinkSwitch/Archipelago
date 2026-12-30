@@ -1,6 +1,7 @@
 from BaseClasses import Item
+import typing
 from .Items import item_table
-from .Options import SpellLocations, KeyLocations
+from .Options import KeyLocations
 from .modules.key_shuffle import shuffle_palace_keys
 
 
@@ -107,3 +108,23 @@ def get_pre_fill_items(world) -> list[Z2Item]:
 def pre_fill(world) -> None:
     if world.options.key_locations == KeyLocations.option_shuffled:
         shuffle_palace_keys(world)
+
+
+def fill_slot_data(world) -> typing.Dict[str, typing.Any]:
+    return {
+        "sage_containers": world.container_requirements,
+        "add_boss_keys": world.options.add_boss_keys.value,
+        "palace_crystals": world.options.great_palace_crystals.value,
+        "cross_logic": world.options.cross_logic.value,
+        "candle_logic": world.options.candle_logic.value,
+        "shuffle_quest_items": world.options.shuffle_quest_items.value,
+        "link_crystals": world.options.dark_link_crystals.value,
+        "better_boots": world.options.better_boots.value,
+        "move_devil": world.options.move_river_devil.value,
+        "remove_early_boulder": world.options.remove_early_boulder.value,
+        "mountain_shortcut": world.options.death_mountain_shortcut.value,
+        "fast_palace": world.options.faster_great_palace.value,
+        "static_fairies": world.options.shuffle_static_fairies.value,
+        "items_as_fairy": world.options.get_items_as_fairy.value,
+        "hidden_bottles": world.options.shuffle_hidden_bottles.value
+    }
