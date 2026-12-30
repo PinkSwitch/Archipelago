@@ -93,7 +93,7 @@ class Z2World(World):
             "Island Palace": 5,
             "Maze Palace": 7,
             "Palace on the Sea": 6,
-            "Three-Eye Rock Palace": 3,
+            "Three-Eye Rock Palace": 2,
             "Great Palace": 1
         }
 

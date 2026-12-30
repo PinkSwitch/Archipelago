@@ -115,7 +115,7 @@ def set_key_logic(world) -> tuple:
         three_keys_to_boss = 4
     three_logic = {
         "Three-Eye Rock Palace: Pits Statue": key_logic("Three-Eye Rock Palace", 1),
-        "Three-Eye Rock Palace: Statue After Hidden Pit": key_logic("Three-Eye Rock Palace", 1),
+        "Three-Eye Rock Palace: Statue After Hidden Pit": key_logic("Three-Eye Rock Palace", three_keys_to_boss + 1),
         "Three-Eye Rock Palace: Knuckle Block Stairs": key_logic("Three-Eye Rock Palace", three_keys_to_boss + 1),
         "Three-Eye Rock Palace: Second Pit": key_logic("Three-Eye Rock Palace", 1),
         "Three-Eye Rock Palace: Pedestal Item": key_logic("Three-Eye Rock Palace", three_keys_to_boss + 2),

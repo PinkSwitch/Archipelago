@@ -1,7 +1,7 @@
 from BaseClasses import Item
 import typing
 from .Items import item_table
-from .Options import KeyLocations
+from .Options import KeyLocations, SageRequirements
 from .modules.key_shuffle import shuffle_palace_keys
 
 
@@ -128,3 +128,11 @@ def fill_slot_data(world) -> typing.Dict[str, typing.Any]:
         "items_as_fairy": world.options.get_items_as_fairy.value,
         "hidden_bottles": world.options.shuffle_hidden_bottles.value
     }
+
+
+def write_spoiler_header(world, spoiler_handle: typing.TextIO) -> None:
+    if world.options.sage_magic_requirements == SageRequirements.option_random_containers:
+        spoiler_handle.write("\nMagic Container Requirements:")
+        for town in world.container_requirements:
+            spoiler_handle.write(f"""\n   {town}: {world.container_requirements[town]}""")
+    spoiler_handle.write("\n")
