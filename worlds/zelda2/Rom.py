@@ -4,9 +4,10 @@ import Utils
 from worlds.Files import APProcedurePatch, APTokenMixin, APTokenTypes, APPatchExtension
 import struct
 import typing
+from .modules.rom_prep import copy_gfx, expand_rom
 
 world_version = "2.0"
-hash_us = "755F9086B0567243B3CE25CC8A6DFD17"  # Headerless hash
+hash_us = "88C0493FB1146834836C0FF4F3E06E45"  # Headerless hash
 header = bytes.fromhex("4E 45 53 1A 10 00 12 00 00 00 00 00 00 00 00 00")  # The header that needs to be inserted
 
 
@@ -41,7 +42,9 @@ class Z2ProcPatch(APProcedurePatch, APTokenMixin):
     result_file_ending = ".nes"
     name: bytearray
     procedure = [
+        ("expand_rom_patch", []),
         ("apply_bsdiff4", ["z2_base.bsdiff4"]),
+        ("copy_gfx_patch", []),
         ("apply_tokens", ["token_patch.bin"]),
         #("check_patch_version", [])
     ]
@@ -72,6 +75,19 @@ class Z2PatchExtensions(APPatchExtension):
                 f"Please use APWorld version {version} to patch your game.")
         return rom.get_bytes()
 
+    @staticmethod
+    def expand_rom_patch(caller: APProcedurePatch, rom: bytes) -> bytes:
+        rom = LocalRom(rom)
+        expand_rom(rom)
+        return rom.get_bytes()
+
+
+    @staticmethod
+    def copy_gfx_patch(caller: APProcedurePatch, rom: bytes) -> bytes:
+        rom = LocalRom(rom)
+        copy_gfx(rom)
+        return rom.get_bytes()
+
 
 def read_headerless_nes_rom(rom: bytes) -> bytes:
     if rom[:4] == b"NES\x1A":
@@ -88,7 +104,7 @@ def get_base_rom_bytes(file_name: str = "") -> bytes:
 
         basemd5 = hashlib.md5()
         basemd5.update(base_rom_bytes)
-        if hash_us != basemd5.hexdigest():
+        if hash_us != basemd5.hexdigest().upper():
             raise Exception('Supplied Base Rom does not match known MD5 for US release. '
                             'Get the correct game and version, then dump it')
 
