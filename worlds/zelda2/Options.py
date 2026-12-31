@@ -195,7 +195,6 @@ class RandomizePalaceTiles(Toggle):
     display_name = "Randomize Palace Tiles"
 
 
-#TODO! Implement
 class ProgressiveJump(Toggle):
     """Replaces the Jump and Fairy spell with a Progressive Jump Spell that gives you Jump first, then Fairy."""
     display_name = "Progressive Jump"

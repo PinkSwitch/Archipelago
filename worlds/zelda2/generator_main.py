@@ -1,8 +1,11 @@
 from BaseClasses import Item
 import typing
+import pkgutil
+import os
 from .Items import item_table
 from .Options import KeyLocations, SageRequirements
 from .modules.key_shuffle import shuffle_palace_keys
+from .Rom import patch_rom, Z2ProcPatch
 
 
 class Z2Item(Item):
@@ -136,3 +139,27 @@ def write_spoiler_header(world, spoiler_handle: typing.TextIO) -> None:
         for town in world.container_requirements:
             spoiler_handle.write(f"""\n   {town}: {world.container_requirements[town]}""")
     spoiler_handle.write("\n")
+
+
+def generate_output(world, output_directory: str) -> None:
+    try:
+        patch = Z2ProcPatch(player=world.player, player_name=world.multiworld.player_name[world.player])
+        patch.write_file("z2_base.bsdiff4", pkgutil.get_data(__name__, "src/z2_base.bsdiff4"))
+        patch_rom(world, patch)
+
+        world.rom_name = patch.name
+
+        patch.write(os.path.join(output_directory,
+                                 f"{world.multiworld.get_out_file_name_base(world.player)}{patch.patch_file_ending}"))
+    except Exception:
+        raise
+    finally:
+        world.rom_name_available_event.set()  # make sure threading continues and errors are collected
+
+
+def modify_multidata(world, multidata: dict) -> None:
+    # wait for self.rom_name to be available.
+    world.rom_name_available_event.wait()
+    rom_name = getattr(world, "rom_name", None)
+    if rom_name:
+        multidata["connect_names"][world.rom_name] = multidata["connect_names"][world.player_name]

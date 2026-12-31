@@ -7,7 +7,8 @@ from .Options import Z2Options, z2_option_groups
 from .Items import item_table, get_item_names_per_category
 from .static_location_data import get_location_groups, location_data_table
 from .generator_main import (generate_early, create_regions, create_item, create_items, get_filler_item_name,
-                             set_rules, pre_fill, get_pre_fill_items, fill_slot_data, write_spoiler_header)
+                             set_rules, pre_fill, get_pre_fill_items, fill_slot_data, write_spoiler_header,
+                             modify_multidata, generate_output)
 
 
 class Z2Web(WebWorld):
@@ -32,7 +33,7 @@ class Z2Settings(settings.Group):
         """File name of the Zelda II: The Adventure of Link US ROM file."""
         description = "Zelda II: The Adventure of Link ROM File"
         copy_to = "ZeldaIIAdventureOfLink.nes"
-        md5 = "???"
+        md5 = "755F9086B0567243B3CE25CC8A6DFD17"
 
     rom_file: RomFile = RomFile(RomFile.copy_to)
 
@@ -68,8 +69,8 @@ class Z2World(World):
     pre_fill = pre_fill
     get_pre_fill_items = get_pre_fill_items
     fill_slot_data = fill_slot_data
-    #modify_multidata = modify_multidata
-    #generate_output = generate_output
+    modify_multidata = modify_multidata
+    generate_output = generate_output
     get_filler_item_name = get_filler_item_name
     # connect_entrances = connect_entrances
     write_spoiler_header = write_spoiler_header
