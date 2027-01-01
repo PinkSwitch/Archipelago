@@ -7,6 +7,7 @@ import typing
 from .modules.rom_prep import copy_gfx, expand_rom
 from .modules.patch_gfx import set_tunic_colors
 from .modules.patch_ow import patch_overworld_modifications
+from .modules.patch_locations import patch_fairies
 
 world_version = "2.0"
 hash_us = "88C0493FB1146834836C0FF4F3E06E45"  # Headerless hash
@@ -36,6 +37,10 @@ def patch_rom(world, rom):
     rom.write_bytes(0x3D3B3, bytearray([6 - world.options.great_palace_crystals.value]))
     rom.write_bytes(0x3D3B4, bytearray([6 - world.options.dark_link_crystals.value]))
 
+    rom.write_bytes(0x3D3B5, bytearray([world.options.shuffle_hidden_bottles.value]))
+    rom.write_bytes(0x3D3B6, bytearray([world.options.add_boss_keys.value]))
+    rom.write_bytes(0x3D3B7, bytearray([world.options.get_items_as_fairy.value]))
+
     if world.options.disable_lives:
         rom.write_bytes(0x1C2B, bytearray([0xCB, 0xCB]))  # Lives icon in the menu
         rom.write_bytes(0x2CDE, bytearray([0xA9, 0xFC, 0xEA]))  # Display line border instead of lives count
@@ -53,6 +58,9 @@ def patch_rom(world, rom):
     if world.options.faster_great_palace:
         rom.write_bytes(0x1472C, bytearray([0xAA]))  # Entrance
         rom.write_bytes(0x147D5, bytearray([0x03]))  # And the return
+    #######################################
+    if world.options.shuffle_static_fairies:
+        patch_fairies(rom)
 
     rom.write_file("token_patch.bin", rom.get_token_binary())
 

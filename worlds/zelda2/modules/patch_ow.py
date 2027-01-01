@@ -31,3 +31,6 @@ def patch_overworld_modifications(world, rom) -> None:
     ########################################
     if world.options.remove_early_boulder:
         rom.write_bytes(0x05199, bytearray([0x09]))  # Remove the boulder blocking the central part of W.Hyrule
+
+    if world.options.death_mountain_shortcut:
+        rom.write_bytes(0x531C, bytearray([0x29]))  # Add a path that cuts through DM

@@ -13,8 +13,8 @@ location_data_table = {
     "West Hyrule: Open Cave Near Rauru": LocationInformation(0x32, 0x00),
     "West Hyrule: Swamp Boulda Cave": LocationInformation(0x38, 0x00),
     "West Hyrule: Rauru Boulder Cave": LocationInformation(0x42, 0x00),
-    "West Hyrule: Isolated Beach Forest": LocationInformation(0x54, 0x2C822),  # Sram 717A, should be obj EE
-    "West Hyrule: Forest Near Northwestern Cave Exit": LocationInformation(0x56, 0x2C821),  # Sram id 7178, should be obj 6D
+    "West Hyrule: Isolated Beach Forest": LocationInformation(0x54, 0x2C822),
+    "West Hyrule: Forest Near Northwestern Cave Exit": LocationInformation(0x56, 0x2C821),
     "West Hyrule: Northern Desert Cave": LocationInformation(0x83, 0x00),
     "West Hyrule: Tantari Coast": LocationInformation(0x9D, 0x00),
     "West Hyrule: Northern Forest": LocationInformation(0xA9, 0x00),
@@ -43,7 +43,7 @@ location_data_table = {
     "East Hyrule: Lakeside Forest": LocationInformation(0x2B5, 0x00),
     "East Hyrule: Southern Coast": LocationInformation(0x2BE, 0x00),
     "East Hyrule: Coastal Forest": LocationInformation(0x29D, 0x00),
-    "East Hyrule: Forest Near Western Lake": LocationInformation(0x2B2, 0x2C823),  # 718C, change to 0x6F
+    "East Hyrule: Forest Near Western Lake": LocationInformation(0x2B2, 0x2C823),
     "East Hyrule: Swamp Item": LocationInformation(0x2C9, 0x00),
     "East Hyrule: Near Nabooru": LocationInformation(0x2E0, 0x2C81F),
     "East Hyrule: Northeastern Coast": LocationInformation(0x2E1, 0x00),
@@ -159,14 +159,14 @@ location_data_table = {
     "Great Palace: West Wing Elevator Secret Statue": LocationInformation(0x642, 0x2C84E),
     "Great Palace: East Wing Elevator Secret Statue": LocationInformation(0x645, 0x2C84D),
     "Great Palace: Unicorn Hallway Statue": LocationInformation(0x658, 0x2C84F),
-    "Great Palace: West Wing Elevator Secret #2": LocationInformation(0x666, 0x2C849),  # Sram 7071
+    "Great Palace: West Wing Elevator Secret #2": LocationInformation(0x666, 0x2C849),
     "Great Palace: Lower Left Elevator Before Pit Secret Statue": LocationInformation(0x682, 0x2C851),
     "Great Palace: Lower West Wing Right Block Pile": LocationInformation(0x688, 0x2C852),
     "Great Palace: Lower Elevator Secret Statue": LocationInformation(0x68E, 0x2C850),
-    "Great Palace: Lava Blocks": LocationInformation(0x6AC, 0x2C84A),  # Sram 70EC
+    "Great Palace: Lava Blocks": LocationInformation(0x6AC, 0x2C84A),
     "Great Palace: Past Lava Pits": LocationInformation(0x6A0, 0x00),
     "Great Palace: Double Crumble Corner": LocationInformation(0x6B7, 0x2C853),
-    "Great Palace: Double Bubble Item": LocationInformation(0x6C8, 0x2C84B),  # Sram 711A
+    "Great Palace: Double Bubble Item": LocationInformation(0x6C8, 0x2C84B),
     "Great Palace: Thunderbird Drop": LocationInformation(0x6D2, 0x2C816),
     "Great Palace: Final Drop Right Column": LocationInformation(0x6D6, 0x2C854),
     "Great Palace: Final Drop Left Column": LocationInformation(0x6D7, 0x2C855),

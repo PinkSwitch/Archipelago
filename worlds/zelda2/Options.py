@@ -122,7 +122,7 @@ class RemoveMagicalKey(Toggle):
 
 class DisableLives(Toggle):
     """Disables lives, making it so that you can never get a Game Over."""
-    display_name = "DisableLives"
+    display_name = "Disable Lives"
 
 
 class BetterBoots(Toggle):
@@ -145,7 +145,6 @@ class RemoveEarlyBoulder(Toggle):
     display_name = "Remove Early Boulder"
 
 
-#TODO! Implement
 class DeathMountainShortcut(Toggle):
     """Adds a shortcut connecting the entrance and exit of Death Mountain."""
     display_name = "Death Mountain Shortcut"
@@ -162,7 +161,6 @@ class BetterRespawn(Toggle):
     display_name = "Better Respawn"
 
 
-#TODO! Implement
 class ShuffleStaticFairies(Toggle):
     """Adds the static recovery Fairies into the location pool."""
     display_name = "Shuffle Static Fairies"
@@ -207,7 +205,6 @@ class AddBossKeys(Toggle):
     display_name = "Add Boss Keys"
 
 
-#TODO! Implement
 class GetItemsAsFairy(DefaultOnToggle):
     """If disabled, you won't be able to collect any items in Fairy form.
        This means that Jump will be required over fairy for some items."""
