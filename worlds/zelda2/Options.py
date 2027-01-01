@@ -73,7 +73,6 @@ class ShuffleQuestItems(Toggle):
     display_name = "Shuffle Quest Items"
 
 
-#TODO! Implement
 class KeepEXP(Toggle):
     """Always retain your current EXP when getting a Game Over.
        Manually continuing from the pause menu will always retain EXP regardless of this setting"""
@@ -93,7 +92,6 @@ class SpellLocations(Choice):
     default = 0
 
 
-#TODO! Implement
 class PalaceCrystals(Range):
     """How many Crystals need to be set into palaces to enter the Great Palace"""
     display_name = "Great Palace Crystals"
@@ -122,25 +120,21 @@ class RemoveMagicalKey(Toggle):
     display_name = "Remove Magical Key"
 
 
-#TODO! Implement
 class DisableLives(Toggle):
     """Disables lives, making it so that you can never get a Game Over."""
     display_name = "DisableLives"
 
 
-#TODO! Implement
 class BetterBoots(Toggle):
     """Allows the water in Western Hyrule to be traversible with the Boots"""
     display_name = "Better Boots"
 
 
-#TODO! Implement
 class MoveDevil(Toggle):
     """Moves the River Devil, allowing him to be bypassed with either the Flute as normal or the Boots."""
     display_name = "Move River Devil"
 
 
-#TODO! Implement
 class RandomLifeSpell(Toggle):
     """Randomizes how much health you recover with the Life spell."""
     display_name = "Random Life Recovery"
@@ -320,7 +314,8 @@ z2_option_groups = [
         BetterBoots,
         MoveDevil,
         RemoveEarlyBoulder,
-        AddBossKeys
+        DeathMountainShortcut,
+        AddBossKeys,
     ]),
 
     OptionGroup("Location Settings", [
@@ -343,7 +338,6 @@ z2_option_groups = [
         KeepEXP,
         BetterRespawn,
         FastGreatPalace,
-        DeathMountainShortcut,
         DisableLives,
         DisableLowHealthAlarm,
         DisableEXPDrain

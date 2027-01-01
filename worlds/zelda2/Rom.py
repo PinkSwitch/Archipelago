@@ -6,6 +6,7 @@ import struct
 import typing
 from .modules.rom_prep import copy_gfx, expand_rom
 from .modules.patch_gfx import set_tunic_colors
+from .modules.patch_ow import patch_overworld_modifications
 
 world_version = "2.0"
 hash_us = "88C0493FB1146834836C0FF4F3E06E45"  # Headerless hash
@@ -19,6 +20,7 @@ def patch_rom(world, rom):
     rom.write_bytes(0x3BF20, world_version.encode("ascii"))  # Write the patch version
     #  Options handling
     set_tunic_colors(world, rom)
+    patch_overworld_modifications(world, rom)
     if world.options.faster_swamp_movement:
         rom.write_bytes(0x6BF, bytearray([0xA9, 0x00, 0xEA]))  # NOP out the slow swamp check
 
@@ -27,6 +29,23 @@ def patch_rom(world, rom):
                                         world.options.starting_life.value]))
 
     rom.write_bytes(0x3D3B0, bytearray([world.options.starting_lives.value]))
+    rom.write_bytes(0x3D3B1, bytearray([world.options.keep_exp_on_game_over.value]))
+
+    # This uses the number of crystals to be SET. [6 - 6 required = set 0 crystals]
+    rom.write_bytes(0x3D3B2, bytearray([6 - world.options.great_palace_crystals.value]))
+
+    if world.options.disable_lives:
+        rom.write_bytes(0x1C2B, bytearray([0xCB, 0xCB]))  # Lives icon in the menu
+        rom.write_bytes(0x2CDE, bytearray([0xA9, 0xFC, 0xEA]))  # Display line border instead of lives count
+
+        rom.write_bytes(0x29A1, bytearray([0xF4]))  # X on the lives screen
+        rom.write_bytes(0x3C3E4, bytearray([0xA9, 0x24, 0xEA, 0xEA]))  # Remove the lives screen counter
+        rom.write_bytes(0x3CA54, bytearray([0xA9, 0x01, 0xEA]))  # Prevent the game from checking lives on death
+    ######################################
+    if world.options.randomize_life_spell_healing:
+        healing_factor = world.random.randint(0x01, 0x0F) * 0x10
+        rom.write_bytes(0xE7A, bytearray([healing_factor]))  # Set how much is restored by the Life spell
+
 
     rom.write_file("token_patch.bin", rom.get_token_binary())
 
