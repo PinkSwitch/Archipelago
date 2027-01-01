@@ -2,7 +2,6 @@ from dataclasses import dataclass
 from Options import (Toggle, PerGameCommonOptions, OptionGroup, Range, StartInventoryPool, DefaultOnToggle, Choice)
 
 
-#TODO! Implement
 class RandomTunic(Toggle):
     """Randomize the color of Link's tunic and the color of the Shield spell."""
     display_name = "Randomize Tunic Color"
@@ -32,13 +31,11 @@ class EarlyCandle(Toggle):
     display_name = "Early Candle"
 
 
-#TODO! Implement
 class FastSwamp(Toggle):
     """Disables the slow movement speed when walking through swamp tiles on the overworld."""
     display_name = "Fast Swamp"
 
 
-#TODO! Implement
 class StartingLife(Range):
     """The starting value of the Life stat."""
     display_name = "Starting Life"
@@ -47,7 +44,6 @@ class StartingLife(Range):
     default = 2
 
 
-#TODO! Implement
 class StartingMagic(Range):
     """The starting value of the Magic stat."""
     display_name = "Starting Magic"
@@ -56,7 +52,6 @@ class StartingMagic(Range):
     default = 2
 
 
-#TODO! Implement
 class StartingAttack(Range):
     """The starting value of the Attack stat."""
     display_name = "Starting Attack"
@@ -65,7 +60,6 @@ class StartingAttack(Range):
     default = 2
 
 
-#TODO! Implement
 class StartingLives(Range):
     """How many Lives you start with. Your starting amount can be increased by finding 1-Up Dolls."""
     display_name = "Starting Lives"

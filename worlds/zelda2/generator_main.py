@@ -5,7 +5,7 @@ import os
 from .Items import item_table
 from .Options import KeyLocations, SageRequirements
 from .modules.key_shuffle import shuffle_palace_keys
-from .Rom import patch_rom, Z2ProcPatch
+from .Rom import patch_rom, Z2ProcPatch, world_version
 
 
 class Z2Item(Item):
@@ -129,7 +129,8 @@ def fill_slot_data(world) -> typing.Dict[str, typing.Any]:
         "fast_palace": world.options.faster_great_palace.value,
         "static_fairies": world.options.shuffle_static_fairies.value,
         "items_as_fairy": world.options.get_items_as_fairy.value,
-        "hidden_bottles": world.options.shuffle_hidden_bottles.value
+        "hidden_bottles": world.options.shuffle_hidden_bottles.value,
+        "generator_apworld_version": world_version
     }
 
 

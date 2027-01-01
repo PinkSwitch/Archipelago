@@ -5,6 +5,7 @@ from worlds.Files import APProcedurePatch, APTokenMixin, APTokenTypes, APPatchEx
 import struct
 import typing
 from .modules.rom_prep import copy_gfx, expand_rom
+from .modules.patch_gfx import set_tunic_colors
 
 world_version = "2.0"
 hash_us = "88C0493FB1146834836C0FF4F3E06E45"  # Headerless hash
@@ -14,9 +15,19 @@ header = bytes.fromhex("4E 45 53 1A 10 00 12 00 00 00 00 00 00 00 00 00")  # The
 def patch_rom(world, rom):
     rom.name = f"{world.player}_{world.auth_id}"
     patch_name = bytearray(rom.name, "utf8")[:0x13]
+    rom.write_bytes(0x3BF10, patch_name)  # Write in the player's name
+    rom.write_bytes(0x3BF20, world_version.encode("ascii"))  # Write the patch version
+    #  Options handling
+    set_tunic_colors(world, rom)
+    if world.options.faster_swamp_movement:
+        rom.write_bytes(0x6BF, bytearray([0xA9, 0x00, 0xEA]))  # NOP out the slow swamp check
 
-    # rom.write_bytes(0xDD20, patch_name)  # Write in the player's name
-    # rom.write_bytes(0xDD10, world_version.encode("ascii"))  # Write the patch version
+    rom.write_bytes(0x17AF3, bytearray([world.options.starting_attack.value,  # Write the starting stat values
+                                        world.options.starting_magic.value,  # to file initialization
+                                        world.options.starting_life.value]))
+
+    rom.write_bytes(0x3D3B0, bytearray([world.options.starting_lives.value]))
+
     rom.write_file("token_patch.bin", rom.get_token_binary())
 
 
@@ -46,7 +57,7 @@ class Z2ProcPatch(APProcedurePatch, APTokenMixin):
         ("apply_bsdiff4", ["z2_base.bsdiff4"]),
         ("copy_gfx_patch", []),
         ("apply_tokens", ["token_patch.bin"]),
-        #("check_patch_version", [])
+        ("check_patch_version", [])
     ]
 
     @classmethod
@@ -66,8 +77,8 @@ class Z2PatchExtensions(APPatchExtension):
     @staticmethod
     def check_patch_version(caller: APProcedurePatch, rom: bytes) -> bytes:
         rom = LocalRom(rom)
-        version_check = rom.read_bytes(0xDD10, 0x10)
-        version = version_check.rstrip(b"\xFF")
+        version_check = rom.read_bytes(0x3BF20, 0x20)
+        version = version_check.rstrip(b"\x00")
         version = version.decode("ascii")
         if version != world_version:  # Installed world is different from generated world
             raise Exception(
