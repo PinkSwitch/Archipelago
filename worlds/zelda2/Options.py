@@ -140,7 +140,6 @@ class RandomLifeSpell(Toggle):
     display_name = "Random Life Recovery"
 
 
-#TODO! Implement
 class RemoveEarlyBoulder(Toggle):
     """Removes the boulder leading to the southern part of west Hyrule"""
     display_name = "Remove Early Boulder"
@@ -152,13 +151,11 @@ class DeathMountainShortcut(Toggle):
     display_name = "Death Mountain Shortcut"
 
 
-#TODO! Implement
 class FastGreatPalace(Toggle):
     """Greatly removes the number of rooms in the Great Palace."""
     display_name = "Fast Great Palace"
 
 
-#TODO! Implement
 class BetterRespawn(Toggle):
     """If enabled, you'll respawn at the last Town or Palace you visited when getting a Game Over.
        Manually pulling up the Continue menu always behaves this way, regardless of this setting."""
@@ -217,7 +214,6 @@ class GetItemsAsFairy(DefaultOnToggle):
     display_name = "Collect Items As Fairy"
 
 
-#TODO! Implement
 class LinkCrystals(Range):
     """How many Crystals need to be set into palaces to fight Dark Link."""
     display_name = "Dark Link Crystals"

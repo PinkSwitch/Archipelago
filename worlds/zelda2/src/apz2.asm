@@ -1,4 +1,5 @@
 DevDebug = 0 ; SET THIS TO ZERO BEFORE RELEASING OR WE'RE GONNA HAVE PROBLEMS
+PalDebug = 0
 
 #macro LoadGFXBank
 .Start:
@@ -36,7 +37,7 @@ DevDebug = 0 ; SET THIS TO ZERO BEFORE RELEASING OR WE'RE GONNA HAVE PROBLEMS
 #incSRC "apz2_bank02.asm"
 
 SwitchCodeBank = $FFCC
-#if DevDebug == 1
+#if PalDebug == 1
 ;----------------
 ; Palette test
     #org $C46E, $3C47E

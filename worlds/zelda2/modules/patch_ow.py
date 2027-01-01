@@ -29,3 +29,5 @@ def patch_overworld_modifications(world, rom) -> None:
         rom.write_bytes(0x91F1, bytearray([0xCB, 0x39]))  # Extend the pathway below devil
         rom.write_bytes(0x91E4, bytearray([0x2D]))  # Change the river next to it to be Boots walkable
     ########################################
+    if world.options.remove_early_boulder:
+        rom.write_bytes(0x05199, bytearray([0x09]))  # Remove the boulder blocking the central part of W.Hyrule

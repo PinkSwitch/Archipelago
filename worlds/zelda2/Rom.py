@@ -30,9 +30,11 @@ def patch_rom(world, rom):
 
     rom.write_bytes(0x3D3B0, bytearray([world.options.starting_lives.value]))
     rom.write_bytes(0x3D3B1, bytearray([world.options.keep_exp_on_game_over.value]))
+    rom.write_bytes(0x3D3B2, bytearray([world.options.better_respawn.value]))
 
-    # This uses the number of crystals to be SET. [6 - 6 required = set 0 crystals]
-    rom.write_bytes(0x3D3B2, bytearray([6 - world.options.great_palace_crystals.value]))
+    # These use the number of crystals to be SET. [6 - 6 required = set 0 crystals]
+    rom.write_bytes(0x3D3B3, bytearray([6 - world.options.great_palace_crystals.value]))
+    rom.write_bytes(0x3D3B4, bytearray([6 - world.options.dark_link_crystals.value]))
 
     if world.options.disable_lives:
         rom.write_bytes(0x1C2B, bytearray([0xCB, 0xCB]))  # Lives icon in the menu
@@ -42,10 +44,15 @@ def patch_rom(world, rom):
         rom.write_bytes(0x3C3E4, bytearray([0xA9, 0x24, 0xEA, 0xEA]))  # Remove the lives screen counter
         rom.write_bytes(0x3CA54, bytearray([0xA9, 0x01, 0xEA]))  # Prevent the game from checking lives on death
     ######################################
+    #  Set the Life spell to heal a random amount of life
     if world.options.randomize_life_spell_healing:
         healing_factor = world.random.randint(0x01, 0x0F) * 0x10
         rom.write_bytes(0xE7A, bytearray([healing_factor]))  # Set how much is restored by the Life spell
-
+    #######################################
+    #  Change the first elevator in Great Palace to connect to the one in the lava pits room
+    if world.options.faster_great_palace:
+        rom.write_bytes(0x1472C, bytearray([0xAA]))  # Entrance
+        rom.write_bytes(0x147D5, bytearray([0x03]))  # And the return
 
     rom.write_file("token_patch.bin", rom.get_token_binary())
 

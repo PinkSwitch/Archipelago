@@ -87,7 +87,7 @@ LoadBankedGFX:
     STA $2006
     LDA #$A0
     STA $2006
-    LDA #$9F
+    LDA #$FF
     STA $02
     LDX #$10
     JSR LoadGFXBank_Bank8
