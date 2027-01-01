@@ -81,7 +81,6 @@ class Z2PatchExtensions(APPatchExtension):
         expand_rom(rom)
         return rom.get_bytes()
 
-
     @staticmethod
     def copy_gfx_patch(caller: APProcedurePatch, rom: bytes) -> bytes:
         rom = LocalRom(rom)

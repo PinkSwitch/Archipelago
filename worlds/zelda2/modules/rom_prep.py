@@ -35,3 +35,23 @@ def copy_gfx(rom):
     # Bank 9------------------------------------
     rom.write_bytes(0x24010, rom.read_bytes(0x48C70, 0x420) + rom.read_bytes(0x49310, 0x2C0))  # Palace set A enemies
     rom.write_bytes(0x246F0, rom.read_bytes(0x54C70, 0x420) + rom.read_bytes(0x59310, 0x2C0))  # Palace set B enemies
+    rom.write_bytes(0x24DD0, rom.read_bytes(0x495D0, 0x5E0))  # Palace 1
+    rom.write_bytes(0x253B0, rom.read_bytes(0x4B5D0, 0x5E0))  # Palace 2
+    rom.write_bytes(0x25990, rom.read_bytes(0x535D0, 0x5E0))  # Palace 3
+    rom.write_bytes(0x25F70, rom.read_bytes(0x555D0, 0x5E0))  # Palace 4
+    rom.write_bytes(0x26550, rom.read_bytes(0x575D0, 0x5E0))  # Palace 5
+    rom.write_bytes(0x26B30, rom.read_bytes(0x595D0, 0x5E0))  # Palace 6
+    # Bank A------------------------------------
+    rom.write_bytes(0x28010, rom.read_bytes(0x4CE10, 0x7C0))  # Great Palace enemies
+    rom.write_bytes(0x287D0, rom.read_bytes(0x4D5D0, 0x5E0))  # Great Palace tiles
+    rom.write_bytes(0x28DB0, rom.read_bytes(0x49090, 0x280) + rom.read_bytes(0x1DC10, 0x20))  # Horsehead/Helmethead
+    rom.write_bytes(0x29050, rom.read_bytes(0x59090, 0x280))  # Rebonack/Barba
+
+    rom.write_bytes(0x292D0, rom.read_bytes(0x55090, 0x280) + rom.read_bytes(0x24850, 0x20))  # Carock
+    rom.write_bytes(0x29570, rom.read_bytes(0x57090, 0x280) + rom.read_bytes(0x56BB0, 0x60) +
+                    rom.read_bytes(0x564F0, 0x40) + rom.read_bytes(0x56630, 0x40) +
+                    rom.read_bytes(0x567D0, 0x80))  # Gooma
+    # Bank B------------------------------------
+    rom.write_bytes(0x2C010, rom.read_bytes(0x20B10, 0x40))  # Heart/Magic containers
+    rom.write_bytes(0x2C050, rom.read_bytes(0x205F0, 0x40))  # Water of Life/Trophy
+    rom.write_bytes(0x2C090, rom.read_bytes(0x214B0, 0x20))  # Child

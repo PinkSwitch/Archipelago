@@ -108,3 +108,4 @@ class Z2World(World):
             "Kasuto": 4,
             "New Kasuto": 3
         }
+        
