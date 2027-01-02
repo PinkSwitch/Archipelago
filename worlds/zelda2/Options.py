@@ -166,7 +166,6 @@ class ShuffleStaticFairies(Toggle):
     display_name = "Shuffle Static Fairies"
 
 
-#TODO! Implement
 class RandomizePalacePalettes(Toggle):
     """Randomizes Palace color schemes."""
     display_name = "Randomize Palace Palettes"
@@ -225,7 +224,6 @@ class ShuffleHiddenBottles(Toggle):
     display_name = "Shuffle Hidden Bottles"
 
 
-#TODO! Implement
 class DisableEXPDrain(Toggle):
     """If enabled, enemies will never drain your EXP on contact."""
     display_name = "Disable EXP Drain"
