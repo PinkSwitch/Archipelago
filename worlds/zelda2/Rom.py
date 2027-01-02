@@ -5,7 +5,7 @@ from worlds.Files import APProcedurePatch, APTokenMixin, APTokenTypes, APPatchEx
 import struct
 import typing
 from .modules.rom_prep import copy_gfx, expand_rom
-from .modules.patch_gfx import set_tunic_colors
+from .modules.patch_gfx import set_tunic_colors, randomize_palace_tiles
 from .modules.patch_ow import patch_overworld_modifications
 from .modules.patch_locations import patch_fairies
 
@@ -61,6 +61,12 @@ def patch_rom(world, rom):
     #######################################
     if world.options.shuffle_static_fairies:
         patch_fairies(rom)
+    ######################################
+    if world.options.randomize_palace_tiles:
+        randomize_palace_tiles(world, rom)
+
+    if world.options.disable_low_health_beep:
+        rom.write_bytes(0x3D4E1, bytearray([0x4C, 0xF3, 0xD4]))  # Skip the code that plays this sound
 
     rom.write_file("token_patch.bin", rom.get_token_binary())
 

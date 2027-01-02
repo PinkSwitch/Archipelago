@@ -108,4 +108,12 @@ class Z2World(World):
             "Kasuto": 4,
             "New Kasuto": 3
         }
-        
+
+        self.palace_tilesets = {
+            "Parapa": "Parapa",
+            "Midoro": "Midoro",
+            "Island": "Island",
+            "Maze": "Maze",
+            "Ocean": "Ocean",
+            "Hidden": "Hidden"
+        }

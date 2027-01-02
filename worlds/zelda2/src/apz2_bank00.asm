@@ -721,6 +721,9 @@ SetupPalaceSpawn:
 ;;;;;;;;;;;;;;;;;;;;;;;;
 ; Sets spawn data when loading into the game
 SetSpawnLocation:
+    LDA #$00
+    STA $075A ; Reset the current Encounter Type
+
     LDA $7A32
     BNE .SpawnAdvanced
     RTS

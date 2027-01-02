@@ -172,7 +172,6 @@ class RandomizePalacePalettes(Toggle):
     display_name = "Randomize Palace Palettes"
 
 
-#TODO! Implement
 class RandomizePalaceTiles(Toggle):
     """Shuffles the brick patterns used by each Palace."""
     display_name = "Randomize Palace Tiles"
@@ -232,7 +231,6 @@ class DisableEXPDrain(Toggle):
     display_name = "Disable EXP Drain"
 
 
-#TODO! Implement
 class DisableLowHealthAlarm(Toggle):
     """Disables the beeping alarm when at low health."""
     display_name = "Disable Low Health Beep"

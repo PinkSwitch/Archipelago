@@ -1,3 +1,21 @@
+from typing import NamedTuple
+
+
+class PalaceGraphics(NamedTuple):
+    tile_source: int  # Where this Palace's graphics are originally located in the ROM
+    tile_destination: int  # Where the graphics need to get copied to in PRG-ROM
+
+
+tile_addresses = {
+    "Parapa": PalaceGraphics(0x495D0, 0x24DD0),
+    "Midoro": PalaceGraphics(0x4B5D0, 0x253B0),
+    "Island": PalaceGraphics(0x535D0, 0x25990),
+    "Maze": PalaceGraphics(0x555D0, 0x25F70),
+    "Ocean": PalaceGraphics(0x575D0, 0x26550),
+    "Hidden": PalaceGraphics(0x595D0, 0x26B30)
+}
+
+
 def set_tunic_colors(world, rom) -> None:
     if world.options.randomize_tunic_color:
         valid_tunic_colors = [i for i in range(0x10, 0x3E) if i not in [0x1E, 0x1F, 0x2E, 0x2F, 0x30]]
@@ -21,3 +39,12 @@ def set_tunic_colors(world, rom) -> None:
         rom.write_bytes(0x40D1 + (0x4000 * i), bytearray([tunic_color]))
         rom.write_bytes(0x40E1 + (0x4000 * i), bytearray([tunic_color]))
     rom.write_bytes(0xE9E, bytearray([shield_color]))  # Set the color used by the Shield spell
+
+
+def randomize_palace_tiles(world, rom) -> None:
+    tilesets = list(world.palace_tilesets)
+    world.random.shuffle(tilesets)
+    for index, dungeon in enumerate(world.palace_tilesets):
+        new_tileset = tilesets[index]
+        world.palace_tilesets[dungeon] = new_tileset
+        rom.copy_bytes(tile_addresses[new_tileset].tile_source, 0x5E0, tile_addresses[dungeon].tile_destination)
