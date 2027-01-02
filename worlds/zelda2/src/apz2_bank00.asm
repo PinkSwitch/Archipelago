@@ -82,6 +82,8 @@
 #org $CABC, $3CACC
     LDA #$00 ; Remove the palette flash timer when hitting save
 ;;;;;;;;;;;;;;;;;
+#org $910F, $111F
+    JMP SetBossKeyDoorPosition
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -779,3 +781,18 @@ ShowThirdOptionOnContinueMenu:
 ;;;;;;;;;;;
 BitTable_Bank0:
     #byte $01, $02, $04, $08, $10, $20, $40, $80
+;;;;;;;;;;;;;;;;;;;;;;;;
+; Manually shoves boss key doors over to the left
+SetBossKeyDoorPosition:
+    LDA OptionFlag_BossDoors
+    BEQ .SkipBossCheck
+    LDA $7B65 ; Check if we're actually in a boss room
+    BEQ .SkipBossCheck
+    LDA #$00
+    STA $3D ; override the door to X-page 0
+    LDA #$E0
+    STA $4F ; And the X-pos
+    JMP $9118 ; Sip the rest of door positioning
+.SkipBossCheck:
+    LDA $0758
+    JMP $9112
